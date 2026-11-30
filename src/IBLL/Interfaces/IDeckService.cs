@@ -8,8 +8,8 @@ namespace SmaFlaCa_IBLL.Interfaces
     public interface IDeckService
     {
         List<Deck> GetAllDecks();
-        bool CreateDeck(string deckTitle, string deckDescription, string? deckImagePath);
+        bool CreateDeck(Deck deck);
         bool DeleteDeck(int deckId);
-        bool UpdateDeck(int deckId, string updatedDeckTitle, string updatedDeckDescription, string? updatedDeckImagePath);
+        bool UpdateDeck(Deck deck);
     }
 }

@@ -3,6 +3,7 @@ using SmaFlaCa_IBLL.Interfaces;
 using SmaFlaCa_IDAL.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace SmaFlaCa_BLL.Services
@@ -18,17 +19,17 @@ namespace SmaFlaCa_BLL.Services
         {
             return this.flashcardRepository.GetAllFlashcards(deckID);
         }
-        public void CreateFlashcard(string question, string answer, string? cardImagePath, int deckID)
+        public void CreateFlashcard(Flashcard card)
         {
-            flashcardRepository.CreateFlashcard(question, answer, cardImagePath, deckID);
+            flashcardRepository.CreateFlashcard(card);
         }
         public void DeleteFlashcard(int cardId)
         {
             flashcardRepository.DeleteFlashcard(cardId);
         }
-        public void UpdateFlashcard(int originalCardId, string updatedCardQuestion, string updatedCardAnswer, string? updatedCardImagePath)
+        public void UpdateFlashcard(Flashcard card)
         {
-            flashcardRepository.UpdateFlashcard(originalCardId, updatedCardQuestion, updatedCardAnswer, updatedCardImagePath);
+            flashcardRepository.UpdateFlashcard(card);
         }
     }
 }

@@ -13,6 +13,13 @@ namespace SmaFlaCa_PL.Pages
         public List<Deck> decks { get; private set; }
         public List<Flashcard> flashcards { get; private set; }
 
+        [BindProperty]
+        public Deck updatedDeck { get; set; }
+        [BindProperty]
+        public Flashcard card { get; set; }
+        //[BindProperty]
+        //public Flashcard updatedCard { get; private set; }
+
         public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService)
         {
             this.deckService = deckService;
@@ -27,34 +34,30 @@ namespace SmaFlaCa_PL.Pages
 
             flashcards = flashcardService.GetAllFlashcards(id);
         }
-        public IActionResult OnPostCreateFlashcard(
-            string newCardQuestion,
-            string newCardAnswer,
-            string? newCardImagePath,
-            int newCardDeckId)
+        public IActionResult OnPostCreateFlashcard()
         {
-            flashcardService.CreateFlashcard(newCardQuestion, newCardAnswer, newCardImagePath, newCardDeckId);
-            return RedirectToPage("/DeckDetails", new { id = newCardDeckId });
+            flashcardService.CreateFlashcard(card);
+            return RedirectToPage("/DeckDetails", new { id = card.cardDeckId });
         }
         public IActionResult OnPostDeleteDeck(int selectedDeckId)
         {
             deckService.DeleteDeck(selectedDeckId);
             return RedirectToPage("/Index");
         }
-        public IActionResult OnPostUpdateDeck(int originalDeckId, string updatedDeckTitle, string updatedDeckDescription, string? updatedDeckImagePath)
+        public IActionResult OnPostUpdateDeck()
         {
-            deckService.UpdateDeck(originalDeckId, updatedDeckTitle, updatedDeckDescription, updatedDeckImagePath);
-            return RedirectToPage("/DeckDetails", new { id = originalDeckId });
+            deckService.UpdateDeck(updatedDeck);
+            return RedirectToPage("/DeckDetails", new { id = updatedDeck.deckId });
         }
         public IActionResult OnPostDeleteFlashcard(int selectedCardId, int selectedDeckId)
         {
             flashcardService.DeleteFlashcard(selectedCardId);
             return RedirectToPage("/DeckDetails", new { id = selectedDeckId });
         }
-        public IActionResult OnPostUpdateFlashcard(int originalCardId, string updatedCardQuestion, string updatedCardAnswer, string? updatedCardImagePath, int originalDeckId)
+        public IActionResult OnPostUpdateFlashcard()
         {
-            flashcardService.UpdateFlashcard(originalCardId, updatedCardQuestion, updatedCardAnswer, updatedCardImagePath);
-            return RedirectToPage("/DeckDetails", new { id = originalDeckId });
+            flashcardService.UpdateFlashcard(card);
+            return RedirectToPage("/DeckDetails", new { id = card.cardDeckId });
         }
     }
 }

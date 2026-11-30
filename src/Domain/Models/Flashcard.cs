@@ -11,6 +11,7 @@ namespace SmaFlaCa_Domain.Models
         public string answer { get; set; }
         public string cardImagePath { get; set; } 
         public int cardDeckId { get; set; }
+        public Flashcard() { }
         public Flashcard(int cardId, string question, string answer, int cardDeckId)
         {
             this.cardId = cardId;

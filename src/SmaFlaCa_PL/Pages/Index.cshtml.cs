@@ -10,7 +10,8 @@ namespace SmaFlaCa_PL.Pages
         private IDeckService deckService;
 
         public List<Deck> decks { get; private set; }
-
+        [BindProperty]
+        public Deck? deck { get; set; }
 
         public IndexModel(IDeckService deckService)
         {
@@ -22,12 +23,9 @@ namespace SmaFlaCa_PL.Pages
             decks = deckService.GetAllDecks();
 
         }
-        public IActionResult OnPostCreate(
-          string newDeckTitle,
-          string newDeckDescription,
-          string newDeckImagePath)
+        public IActionResult OnPostCreate()
         {
-            deckService.CreateDeck(newDeckTitle, newDeckDescription, newDeckImagePath);
+            deckService.CreateDeck(deck);
             return RedirectToPage();
         }
       
