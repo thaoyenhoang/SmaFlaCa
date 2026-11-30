@@ -33,16 +33,16 @@
                         <div class="mb-3">
                             <label for="deckTitle" class="form-label">Deck title <span class="input-asterisk">*</span>
                             </label>
-                            <input type="text" class="form-control" id="deckTitle" placeholder="Enter deck title" name="newDeckTitle" required>
+                            <input asp-for="deck.deckTitle" type="text" class="form-control" id="deckTitle" placeholder="Enter deck title" required>
                         </div>
                         <div class="mb-3">
                             <label for="deckDescription" class="form-label">Deck Description</label>
-                            <input type="text" class="form-control" id="deckDescription" placeholder="Enter deck description" name="newDeckDescription">
+                            <input asp-for="deck.deckDescription" type="text" class="form-control" id="deckDescription" placeholder="Enter deck description" >
                         </div>
                         <div class="mb-3">
                             <label for="deckImagePath" class="form-label">Deck Image</label>
-                            <input type="text" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" name="newDeckImagePath">
-                            <input type="hidden" name="page" value="@Model.Page()" />
+                            <input asp-for="deck.deckImagePath"type="text" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
+                            @* <input type="hidden" name="page" value="@Model.Page()" /> *@
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -58,6 +58,11 @@
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 deck-grid"
          id="decksContainer">
+
+
+        @section Styles {
+            <link rel="stylesheet" href="~/css/libraryStyle.css" asp-append-version="true" />
+        }
 
 
         @foreach (var deck in Model.decks)
