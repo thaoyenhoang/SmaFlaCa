@@ -14,9 +14,6 @@
         <a asp-page="/Index" class="back-link">← &nbsp; Back to Library</a>
 
         <section class="deck-header">
-            @* <div class="deck-image-wrap" aria-hidden="true">
-                <img src=@Model.deck.deckImagePath class="deck-image" />
-            </div> *@
             <div class="deck-image-wrap">
                 @if (!string.IsNullOrWhiteSpace(Model.deck.deckImagePath))
                 {
@@ -68,16 +65,16 @@
                             <div class="modal-body">
                                 <div class="mb-3">
                                     <label for="updatedDeckTitle" class="form-label">Deck Title<div class="input-asterisk">*</div></label>
-                                    <input type="text" class="form-control" id="updatedDeckTitle" value="@Model.deck.deckTitle" name="updatedDeckTitle" required>
+                                    <input asp-for="updatedDeck.deckTitle" type="text" class="form-control" id="updatedDeckTitle" value="@Model.deck.deckTitle" required>
                                 </div>
                                 <div class="mb-3">
                                     <label for="updatedDeckDescription" class="form-label">Deck Description</label>
-                                    <input type="text" class="form-control" id="updatedDeckDescription" value="@Model.deck.deckDescription" placeholder="Enter deck description" name="updatedDeckDescription">
+                                    <input asp-for="updatedDeck.deckDescription" type="text" class="form-control" id="updatedDeckDescription" value="@Model.deck.deckDescription" placeholder="Enter deck description">
                                 </div>
                                 <div class="mb-3">
                                     <label for="updatedDeckImagePath" class="form-label">Deck Image</label>
-                                    <input type="text" class="form-control" id="updatedDeckImagePath" value="@Model.deck.deckImagePath" placeholder="Enter deck image URL" name="updatedDeckImagePath">
-                                    <input type="hidden" id="originalDeckId" name="originalDeckId" value="@Model.deck.deckId" />
+                                    <input asp-for="updatedDeck.deckImagePath"type="text" class="form-control" id="updatedDeckImagePath" value="@Model.deck.deckImagePath" placeholder="Enter deck image URL">
+                                    <input asp-for="updatedDeck.deckId" type="hidden" id="originalDeckId" value="@Model.deck.deckId" />
                                 </div>
                             </>
                         </div>
@@ -130,16 +127,16 @@
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label for="cardQuestion" class="form-label">Question<div class="input-asterisk">*</div></label>
-                                <input type="text" class="form-control" id="cardQuestion" placeholder="Enter question" name="newCardQuestion" required>
+                                <input asp-for="card.question" type="text" class="form-control" id="cardQuestion" placeholder="Enter question" required>
                             </div>
                             <div class="mb-3">
                                 <label for="cardAnswer" class="form-label">Answer</label>
-                                <input type="text" class="form-control" id="cardAnswer" placeholder="Enter answer" name="newCardAnswer">
+                                <input asp-for="card.answer" type="text" class="form-control" id="cardAnswer" placeholder="Enter answer">
                             </div>
                             <div class="mb-3">
                                 <label for="cardImagePath" class="form-label">Card Image</label>
-                                <input type="text" class="form-control" id="cardImagePath" placeholder="Enter card image URL" name="newCardImagePath">
-                                <input type="hidden" id="newCardDeckId" name="newCardDeckId" value="@Model.deck.deckId" />
+                                <input asp-for="card.cardImagePath"type="text" class="form-control" id="cardImagePath" placeholder="Enter card image URL" />
+                                <input asp-for="card.cardDeckId" type="hidden" id="newCardDeckId" value="@Model.deck.deckId" />
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -194,17 +191,17 @@
                                             <div class="modal-body">
                                                 <div class="mb-3">
                                                     <label for="updatedCardQuestion" class="form-label">Card Question<div class="input-asterisk">*</div></label>
-                                                    <input type="text" class="form-control" id="updatedCardQuestion" value="@card.question" name="updatedCardQuestion" required>
+                                                    <input asp-for="card.question" type="text" class="form-control" id="updatedCardQuestion" value="@card.question" required>
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="updatedCardAnswer" class="form-label">Card Answer</label>
-                                                    <input type="text" class="form-control" id="updatedCardAnswer" value="@card.answer" name="updatedCardAnswer">
+                                                    <input asp-for="card.answer" type="text" class="form-control" id="updatedCardAnswer" value="@card.answer">
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="updatedCardImagePath" class="form-label">Card Image</label>
-                                                    <input type="text" class="form-control" id="updatedCardImagePath" value="@card.cardImagePath" name="updatedCardImagePath">
-                                                    <input type="hidden" id="originalCardId" name="originalCardId" value="@card.cardId" />
-                                                    <input type="hidden" id="originalDeckId" name="originalDeckId" value="@Model.deck.deckId" />
+                                                    <input asp-for ="card.cardImagePath" type="text" class="form-control" id="updatedCardImagePath" value="@card.cardImagePath">
+                                                    <input asp-for="card.cardId"type="hidden" id="originalCardId" value="@card.cardId" />
+                                                    <input asp-for="card.cardDeckId" type="hidden" id="originalDeckId" value="@Model.deck.deckId" />
                                                 </div>
                                             </div>
                                             <div class="modal-footer">

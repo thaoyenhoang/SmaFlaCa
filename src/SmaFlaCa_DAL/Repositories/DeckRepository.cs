@@ -22,7 +22,6 @@ namespace SmaFlaCa_DAL.Repositories
                 try
                 {
                     connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
                     using (var command = new SqlCommand("SELECT * FROM DECK", connection))
                     {
                         using (var reader = command.ExecuteReader())
@@ -65,32 +64,31 @@ namespace SmaFlaCa_DAL.Repositories
                 return decks;
             }
         }
-        public bool CreateDeck(string deckTitle, string deckDescription, string? deckImagePath)
+        public bool CreateDeck(Deck deck)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
                     using (var command = new SqlCommand("INSERT INTO DECK (deckTitle, deckDescription, deckImagePath) VALUES (@deckTitle, @deckDescription, @deckImagePath)", connection))
                     {
-                        command.Parameters.AddWithValue("@deckTitle", deckTitle);
-                        if (deckDescription == null)
+                        command.Parameters.AddWithValue("@deckTitle", deck.deckTitle);
+                        if (deck.deckDescription == null)
                         {
                             command.Parameters.AddWithValue("@deckDescription", DBNull.Value);
                         }
                         else
                         {
-                            command.Parameters.AddWithValue("@deckDescription", deckDescription);
+                            command.Parameters.AddWithValue("@deckDescription", deck.deckDescription);
                         }
-                        if (deckImagePath == null)
+                        if (deck.deckImagePath == null)
                         {
                             command.Parameters.AddWithValue("@deckImagePath", DBNull.Value);
                         }
                         else
                         {
-                            command.Parameters.AddWithValue("@deckImagePath", deckImagePath);
+                            command.Parameters.AddWithValue("@deckImagePath", deck.deckImagePath);
                         }
                         command.ExecuteNonQuery();
                     }
@@ -112,7 +110,6 @@ namespace SmaFlaCa_DAL.Repositories
                 try
                 {
                     connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
                     using (var command = new SqlCommand("DELETE FROM DECK WHERE deckId = @deckId", connection))
                     {
                         command.Parameters.AddWithValue("@deckId", deckId);
@@ -127,33 +124,32 @@ namespace SmaFlaCa_DAL.Repositories
                 }
             }
         }
-        public bool UpdateDeck(int deckId, string updatedDeckTitle, string? updatedDeckDescription, string? updatedDeckImagePath)
+        public bool UpdateDeck(Deck deck)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
                     using (var command = new SqlCommand("UPDATE DECK SET DeckTitle = @updatedDeckTitle, DeckDescription = @updatedDeckDescription, DeckImagePath = @updatedDeckImagePath WHERE DeckId = @deckId", connection))
                     {
-                        command.Parameters.AddWithValue("@deckId", deckId);
-                        command.Parameters.AddWithValue("@updatedDeckTitle", updatedDeckTitle);
-                        if (updatedDeckDescription == null)
+                        command.Parameters.AddWithValue("@deckId", deck.deckId);
+                        command.Parameters.AddWithValue("@updatedDeckTitle", deck.deckTitle);
+                        if (deck.deckDescription == null)
                         {
                             command.Parameters.AddWithValue("@updatedDeckDescription", DBNull.Value);
                         }
                         else
                         {
-                            command.Parameters.AddWithValue("@updatedDeckDescription", updatedDeckDescription);
+                            command.Parameters.AddWithValue("@updatedDeckDescription", deck.deckDescription);
                         }
-                        if (updatedDeckImagePath == null)
+                        if (deck.deckImagePath == null)
                         {
                             command.Parameters.AddWithValue("@updatedDeckImagePath", DBNull.Value);
                         }
                         else
                         {
-                            command.Parameters.AddWithValue("@updatedDeckImagePath", updatedDeckImagePath);
+                            command.Parameters.AddWithValue("@updatedDeckImagePath", deck.deckImagePath);
                         }
                         command.ExecuteNonQuery();
                     }

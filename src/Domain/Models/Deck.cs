@@ -11,6 +11,7 @@ namespace SmaFlaCa_Domain.Models
         public string deckTitle { get; set; }
         public string deckDescription { get; set; } 
         public string deckImagePath { get; set; } 
+        public Deck() { }
         
        public static Deck WithDefaultDescription(int deckId, string deckTitle, string deckImagePath)
         { 
