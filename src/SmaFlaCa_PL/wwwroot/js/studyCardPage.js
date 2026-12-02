@@ -10,6 +10,7 @@
 
 //Move to next card
     const ratingButtons = document.querySelectorAll(".nextCardButton");
+    const cardFront = document.querySelector(".flashcard-front");
     const progress = document.getElementById("cardProgress");
 
     let currentIndex = 0;
@@ -29,6 +30,12 @@
                     button.hidden = true;
                 });
             }
+            updateCardRating(cardFront.dataset.id, button.dataset.rating);
         });
     });
-y
+
+function updateCardRating(cardId, rating) {
+    document.getElementById("ratedCardId").value = cardId;
+    document.getElementById("cardRating").value = rating;
+    document.getElementById("submitFeedback").click();
+}

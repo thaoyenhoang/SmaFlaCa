@@ -24,8 +24,8 @@
                     var card = Model.flashcards[i];
 
                  
-                    <button type="button" class="flashcard-content" hidden="@(i != 0)">
-                            <div class="flashcard-front">
+                <button type="button" class="flashcard-content" hidden="@(i != 0)">
+                    <div class="flashcard-front" data-id="@card.cardId">
                                 <h3>@card.question</h3>
                             </div>
                             <div class="flashcard-back">
@@ -35,22 +35,6 @@
                    
                 }
             </div>
-
-            @*     @foreach (var card in Model.flashcards)
-                {
-                      <article class="flashcard-row">
-                        <button class="flashcard-content">
-                            <div class="flashcard-front">
-                               
-                                        <h3>@card.question</h3>
-                            </div>
-                            <div class="flashcard-back"><p>@card.answer</p></div>
-                        </button>
-                    </article>
-
-                       
-                }
-            </div> *@
     
 
         @if (Model.flashcards.Count > 0)
@@ -59,13 +43,13 @@
                 Card 1 of @Model.flashcards.Count
             </p>
 
-            <button type="button" class="nextCardButton">
+            <button type="button" class="nextCardButton"data-rating="Bad">
                 Bad
             </button>
-            <button type="button" class="nextCardButton">
+            <button type="button" class="nextCardButton" data-rating="Good">
                 Good
             </button>
-            <button type="button" class="nextCardButton">
+            <button type="button" class="nextCardButton" data-rating="Easy">
                 Easy
             </button>
         }
@@ -76,7 +60,12 @@
 
     </div>
 
-  
+    <form method="post" id="feedbackForm">
+     <input asp-for="feedback.cardId" type="hidden" id="ratedCardId" />
+     <input asp-for="feedback.cardRating" type="hidden" id="cardRating" />
+    <input type="hidden" asp-for="deckId" value="@Model.deck.deckId" />
+     <button type="submit" id="submitFeedback" asp-page-handler="CreateFeedback" style="display:none">Add Feedback</button>
+ </form>
 
 </body>
 </html>

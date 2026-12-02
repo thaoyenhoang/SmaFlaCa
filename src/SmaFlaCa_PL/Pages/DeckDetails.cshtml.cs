@@ -17,8 +17,6 @@ namespace SmaFlaCa_PL.Pages
         public Deck updatedDeck { get; set; }
         [BindProperty]
         public Flashcard card { get; set; }
-        //[BindProperty]
-        //public Flashcard updatedCard { get; private set; }
 
         public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService)
         {
