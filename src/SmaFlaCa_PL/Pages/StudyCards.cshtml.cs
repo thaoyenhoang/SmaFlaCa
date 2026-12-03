@@ -8,7 +8,7 @@ namespace SmaFlaCa_PL.Pages
     public class StudyCardModel : PageModel
     {
         private IDeckService deckService;
-        private IStudyCardService studyCardService;
+        private IFeedbackService studyCardService;
         private IFlashcardService flashcardService;
 
         public List<Deck> decks { get; private set; }
@@ -16,23 +16,21 @@ namespace SmaFlaCa_PL.Pages
         public Deck? deck { get; private set; }
         [BindProperty]
         public Feedback feedback { get; set; }
-        [BindProperty]
-        public int deckId { get;  set; }
 
-        public StudyCardModel(IDeckService deckService, IStudyCardService studyCardService, IFlashcardService flashcardService)
+        public StudyCardModel(IDeckService deckService, IFeedbackService studyCardService, IFlashcardService flashcardService)
         {
             this.deckService = deckService;
             this.studyCardService = studyCardService;
             this.flashcardService = flashcardService;
         }
+     
+
         public IActionResult OnGet(int id)
         {
             decks = deckService.GetAllDecks();
-
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
-
             flashcards = flashcardService.GetAllFlashcards(id);
-            
+
             if (deck is null)
             {
                 return NotFound();
@@ -42,10 +40,10 @@ namespace SmaFlaCa_PL.Pages
                 return Page();
             }
         }
-        public IActionResult OnPostCreateFeedback(Feedback feedback)
+        public IActionResult OnPostCreateFeedback()
         {
             studyCardService.CreateFeedback(feedback);
-            return RedirectToPage("/StudyCards", new { id = deckId});
+            return new JsonResult(new { success = true, message = "Feedback submitted successfully." });
         }
     }
 }

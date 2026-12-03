@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SmaFlaCa_IBLL.Interfaces
 {
-    public interface IStudyCardService
+    public interface IFeedbackService
     {
         Feedback GetFeedbackByCardId(int cardID);
         void CreateFeedback(Feedback feedback);

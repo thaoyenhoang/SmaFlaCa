@@ -59,12 +59,12 @@
         }
 
     </div>
+    <div id="result"></div>
 
-    <form method="post" id="feedbackForm">
+    <form method="POST" id="feedbackForm" asp-page-handler="CreateFeedback">
      <input asp-for="feedback.cardId" type="hidden" id="ratedCardId" />
      <input asp-for="feedback.cardRating" type="hidden" id="cardRating" />
-    <input type="hidden" asp-for="deckId" value="@Model.deck.deckId" />
-     <button type="submit" id="submitFeedback" asp-page-handler="CreateFeedback" style="display:none">Add Feedback</button>
+     <button type="submit" id="submitFeedback" style="display:none">Add Feedback</button>
  </form>
 
 </body>

@@ -7,10 +7,10 @@ using SmaFlaCa_Domain.Models;
 
 namespace SmaFlaCa_BLL.Services
 {
-    public class StudyCardService : IStudyCardService
+    public class FeedbackService : IFeedbackService
     {
         private IFeedbackRepository feedbackRepository;
-        public StudyCardService(IFeedbackRepository feedbackRepository)
+        public FeedbackService(IFeedbackRepository feedbackRepository)
         {
             this.feedbackRepository = feedbackRepository;
         }

@@ -17,7 +17,7 @@ try
     builder.Services.AddScoped<IFlashcardService, FlashcardService>();
     builder.Services.AddScoped<IFeedbackRepository>(
       _ => new FeedbackRepository(connectionString));
-    builder.Services.AddScoped<IStudyCardService, StudyCardService>();
+    builder.Services.AddScoped<IFeedbackService, FeedbackService>();
 }
 catch (Exception e)
 {
