@@ -1,16 +1,9 @@
 ﻿@page
 @model SmaFlaCa_PL.Pages.DeckDetailsModel
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-    <link rel="stylesheet" href="~/css/detailsPageStyle.css" asp-append-version="true" />
-    <script src="~/js/detailsPage.js" defer></script>
-</head>
-<body>
-    <div class="deck-page">
+@{
+    ViewData["Title"] = "Deck Details";
+}
+<div class="deck-page">
         <a asp-page="/Index" class="back-link">← &nbsp; Back to Library</a>
 
         <section class="deck-header">
@@ -247,5 +240,10 @@
     </form>
 
 
-</body>
-</html>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/detailsPageStyle.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/detailsPage.js" asp-append-version="true"></script>
+}
