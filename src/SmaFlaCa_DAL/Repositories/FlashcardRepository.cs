@@ -131,6 +131,45 @@ namespace SmaFlaCa_DAL.Repositories
                 }
             }
         }
+        
+        public Flashcard GetFlashcardById(int cardId)
+        {
+            Flashcard flashcard = null;
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("SELECT * FROM Flashcards WHERE CardID = @CardID", connection))
+                    {
+                        command.Parameters.AddWithValue("@CardID", cardId);
+                        using (var reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                int cardDeckId = reader.GetInt32(4);
+                                string question = reader.GetString(1);
+                                string answer = reader.GetString(2);
+                                if (reader.IsDBNull(3))
+                                {
+                                    flashcard = new Flashcard(cardId, question, answer, cardDeckId);
+                                }
+                                else
+                                {
+                                    string? cardImagePath = reader.GetString(3);
+                                    flashcard = new Flashcard(cardId, question, answer, cardImagePath, cardDeckId);
+                                }
+                            }
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+                return flashcard;
+            }
+        }
 
 
 

@@ -14,7 +14,10 @@ try
     builder.Services.AddScoped<IDeckService, DeckService>();
     builder.Services.AddScoped<IFlashcardRepository>(
         _ => new FlashcardRepository(connectionString));
-    builder.Services.AddScoped<IFlashcardService, FlashcardService>();  
+    builder.Services.AddScoped<IFlashcardService, FlashcardService>();
+    builder.Services.AddScoped<IFeedbackRepository>(
+      _ => new FeedbackRepository(connectionString));
+    builder.Services.AddScoped<IFeedbackService, FeedbackService>();
 }
 catch (Exception e)
 {
