@@ -1,6 +1,7 @@
 ﻿@page
 @model SmaFlaCa_PL.Pages.StudyCardModel
 @{
+    ViewData["Title"] = "Study Cards";
 }
     <div class="deck-page">
         <a asp-page="/DeckDetails" asp-route-id="@Model.deck.deckId" class="back-link">← &nbsp; Back to Deck</a>
