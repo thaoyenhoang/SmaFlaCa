@@ -2,17 +2,6 @@
 @model SmaFlaCa_PL.Pages.StudyCardModel
 @{
 }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-    <link rel="stylesheet" href="~/css/studyCardPageStyle.css" asp-append-version="true" />
-    <script src="~/js/studyCardPage.js" defer></script>
-</head>
-<body>
-
     <div class="deck-page">
         <a asp-page="/DeckDetails" asp-route-id="@Model.deck.deckId" class="back-link">← &nbsp; Back to Deck</a>
 >
@@ -67,5 +56,10 @@
      <button type="submit" id="submitFeedback" style="display:none">Add Feedback</button>
  </form>
 
-</body>
-</html>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/studyCardPageStyle.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/studyCardPage.js" asp-append-version="true"></script>
+}

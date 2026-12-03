@@ -3,16 +3,6 @@
 
 // Write your JavaScript code.
 
-// document.addEventListener("DOMContentLoaded", function () {
-//     const addDeckButton = document.getElementById("addDeckButton");
-//     addDeckButton.addEventListener('click', function () {
-//         const addDeckModal = document.getElementById("addDeckModal");
-//         addDeckModal.showModal();
-//         setTimeout(() => { addDeckModal.close(); }, 6000);
-//     })
-// })
-
-
 (() => {
     const pageSize = 6;
     const deckItems = Array.from(document.querySelectorAll(".deck-page-item"));
