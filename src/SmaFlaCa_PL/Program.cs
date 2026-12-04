@@ -18,6 +18,9 @@ try
     builder.Services.AddScoped<IFeedbackRepository>(
       _ => new FeedbackRepository(connectionString));
     builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+    builder.Services.AddScoped<IAuthenticationRepository>(
+        _ => new AuthenticationRepository(connectionString));
+    builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 }
 catch (Exception e)
 {
@@ -39,6 +42,8 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthorization();
+app.UseAuthentication();
+
 
 app.MapStaticAssets();
 app.MapRazorPages()

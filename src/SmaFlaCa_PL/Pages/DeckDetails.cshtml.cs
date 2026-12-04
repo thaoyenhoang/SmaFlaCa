@@ -30,7 +30,7 @@ namespace SmaFlaCa_PL.Pages
             
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
 
-            flashcards = flashcardService.GetAllFlashcards(id);
+            flashcards = flashcardService.GetAllFlashcardsInDeck(id);
         }
         public IActionResult OnPostCreateFlashcard()
         {
