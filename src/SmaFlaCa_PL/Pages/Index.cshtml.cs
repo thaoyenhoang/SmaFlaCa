@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using SmaFlaCa_BLL.Interfaces;
-using SmaFlaCa_BLL.Models;
-using SmaFlaCa_BLL.Services;
+using SmaFlaCa_Domain.Models;
+using SmaFlaCa_IBLL.Interfaces;
 
 namespace SmaFlaCa_PL.Pages
 {
@@ -11,7 +10,8 @@ namespace SmaFlaCa_PL.Pages
         private IDeckService deckService;
 
         public List<Deck> decks { get; private set; }
-
+        [BindProperty]
+        public Deck? deck { get; set; }
 
         public IndexModel(IDeckService deckService)
         {
@@ -23,12 +23,9 @@ namespace SmaFlaCa_PL.Pages
             decks = deckService.GetAllDecks();
 
         }
-        public IActionResult OnPostCreate(
-          string newDeckTitle,
-          string newDeckDescription,
-          string newDeckImagePath)
+        public IActionResult OnPostCreate()
         {
-            deckService.CreateDeck(newDeckTitle, newDeckDescription, newDeckImagePath);
+            deckService.CreateDeck(deck);
             return RedirectToPage();
         }
       

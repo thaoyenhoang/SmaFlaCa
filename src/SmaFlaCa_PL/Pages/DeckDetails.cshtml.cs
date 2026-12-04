@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using SmaFlaCa_BLL.Interfaces;
-using SmaFlaCa_BLL.Models;
+using SmaFlaCa_IBLL.Interfaces;
+using SmaFlaCa_Domain.Models;
 
 namespace SmaFlaCa_PL.Pages
 {
@@ -12,6 +12,11 @@ namespace SmaFlaCa_PL.Pages
 
         public List<Deck> decks { get; private set; }
         public List<Flashcard> flashcards { get; private set; }
+
+        [BindProperty]
+        public Deck updatedDeck { get; set; }
+        [BindProperty]
+        public Flashcard card { get; set; }
 
         public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService)
         {
@@ -25,31 +30,32 @@ namespace SmaFlaCa_PL.Pages
             
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
 
-            flashcards = flashcardService.GetAllFlashcards(id);
+            flashcards = flashcardService.GetAllFlashcardsInDeck(id);
         }
-        public IActionResult OnPostCreateFlashcard(
-            string newCardQuestion,
-            string newCardAnswer,
-            string? newCardImagePath,
-            int newCardDeckId)
+        public IActionResult OnPostCreateFlashcard()
         {
-            flashcardService.CreateFlashcard(newCardQuestion, newCardAnswer, newCardImagePath, newCardDeckId);
-            return RedirectToPage("/DeckDetails", new { id = newCardDeckId });
+            flashcardService.CreateFlashcard(card);
+            return RedirectToPage("/DeckDetails", new { id = card.cardDeckId });
         }
         public IActionResult OnPostDeleteDeck(int selectedDeckId)
         {
             deckService.DeleteDeck(selectedDeckId);
             return RedirectToPage("/Index");
         }
-        public IActionResult OnPostUpdateDeck(int originalDeckId, string editedDeckTitle, string editedDeckDescription, string? editedDeckImagePath)
+        public IActionResult OnPostUpdateDeck()
         {
-            deckService.UpdateDeck(originalDeckId, editedDeckTitle, editedDeckDescription, editedDeckImagePath);
-            return RedirectToPage("/DeckDetails", new { id = originalDeckId });
+            deckService.UpdateDeck(updatedDeck);
+            return RedirectToPage("/DeckDetails", new { id = updatedDeck.deckId });
         }
         public IActionResult OnPostDeleteFlashcard(int selectedCardId, int selectedDeckId)
         {
             flashcardService.DeleteFlashcard(selectedCardId);
             return RedirectToPage("/DeckDetails", new { id = selectedDeckId });
+        }
+        public IActionResult OnPostUpdateFlashcard()
+        {
+            flashcardService.UpdateFlashcard(card);
+            return RedirectToPage("/DeckDetails", new { id = card.cardDeckId });
         }
     }
 }

@@ -1,7 +1,7 @@
-using SmaFlaCa_BLL.Interfaces;
 using SmaFlaCa_BLL.Services;
 using SmaFlaCa_DAL.Repositories;
-
+using SmaFlaCa_IBLL.Interfaces;
+using SmaFlaCa_IDAL.Interfaces;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -14,7 +14,13 @@ try
     builder.Services.AddScoped<IDeckService, DeckService>();
     builder.Services.AddScoped<IFlashcardRepository>(
         _ => new FlashcardRepository(connectionString));
-    builder.Services.AddScoped<IFlashcardService, FlashcardService>();  
+    builder.Services.AddScoped<IFlashcardService, FlashcardService>();
+    builder.Services.AddScoped<IFeedbackRepository>(
+      _ => new FeedbackRepository(connectionString));
+    builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+    builder.Services.AddScoped<IAuthenticationRepository>(
+        _ => new AuthenticationRepository(connectionString));
+    builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 }
 catch (Exception e)
 {
@@ -36,6 +42,8 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthorization();
+app.UseAuthentication();
+
 
 app.MapStaticAssets();
 app.MapRazorPages()

@@ -1,0 +1,87 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using SmaFlaCa_Domain.Models;
+using Microsoft.Data.SqlClient;
+using SmaFlaCa_IDAL.Interfaces;
+namespace SmaFlaCa_DAL.Repositories
+{
+    public class FeedbackRepository : IFeedbackRepository
+    {
+        private string connectionString;
+        public FeedbackRepository(string connectionString)
+        {
+            this.connectionString = connectionString;
+        }
+        public Feedback GetFeedbackByCardId(int cardID)
+        {
+            Feedback feedback = null;
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("SELECT * FROM Feedback WHERE CardID = @CardID", connection))
+                    {
+                        command.Parameters.AddWithValue("@CardID", cardID);
+                        using (var reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int feedbackId = reader.GetInt32(0);
+                                string cardRating = reader.GetString(1);
+                                int cardId = reader.GetInt32(2);
+                                feedback= new Feedback(feedbackId, cardRating, cardId);
+                            }
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+                return feedback;
+            }
+        }
+        public void CreateFeedback(Feedback feedback)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("INSERT INTO Feedback (CardRating, CardID) VALUES (@CardRating, @CardID)", connection))
+                    {
+                        command.Parameters.AddWithValue("@CardRating", feedback.cardRating);
+                        command.Parameters.AddWithValue("@CardID", feedback.cardId);
+                        command.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+            }
+        }
+        public void UpdateFeedback(Feedback feedback)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("UPDATE Feedback SET CardRating = @CardRating WHERE FeedbackID = @FeedbackID", connection))
+                    {
+                        command.Parameters.AddWithValue("@CardRating", feedback.cardRating);
+                        command.Parameters.AddWithValue("@FeedbackID", feedback.feedbackId);
+                        command.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+            }
+        }
+    }
+}

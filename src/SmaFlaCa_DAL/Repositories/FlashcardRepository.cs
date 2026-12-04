@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using SmaFlaCa_BLL.Models;
-using SmaFlaCa_BLL.Interfaces;
+using SmaFlaCa_Domain.Models;
 using Microsoft.Data.SqlClient;
 using System.Security.Cryptography.X509Certificates;
+using SmaFlaCa_IDAL.Interfaces;
 
 namespace SmaFlaCa_DAL.Repositories
 {
@@ -15,7 +15,7 @@ namespace SmaFlaCa_DAL.Repositories
         {
             this.connectionString = connectionString;
         }
-        public List<Flashcard> GetAllFlashcards(int deckID)
+        public List<Flashcard> GetAllFlashcardsInDeck(int deckID)
         {
             List<Flashcard> flashcards = new List<Flashcard>();
             using (var connection = new SqlConnection(connectionString))
@@ -23,7 +23,6 @@ namespace SmaFlaCa_DAL.Repositories
                 try
                 {
                     connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
                     using (var command = new SqlCommand("SELECT * FROM Flashcards WHERE DeckID = @DeckID", connection))
                     {
                         command.Parameters.AddWithValue("@DeckID", deckID);
@@ -55,27 +54,26 @@ namespace SmaFlaCa_DAL.Repositories
                 return flashcards;
             }
         }
-        public void CreateFlashcard(string question, string answer, string cardImagePath, int deckID)
+        public void CreateFlashcard(Flashcard card)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
                     using (var command = new SqlCommand("INSERT INTO Flashcards (Question, Answer, CardImagePath, DeckID) VALUES (@Question, @Answer, @CardImagePath, @DeckID)", connection))
                     {
-                        command.Parameters.AddWithValue("@Question", question);
-                        command.Parameters.AddWithValue("@Answer", answer);
-                        if (cardImagePath == null)
+                        command.Parameters.AddWithValue("@Question", card.question);
+                        command.Parameters.AddWithValue("@Answer", card.answer);
+                        if (card.cardImagePath == null)
                         {
                             command.Parameters.AddWithValue("@CardImagePath", DBNull.Value);
                         }
                         else
                         {
-                            command.Parameters.AddWithValue("@CardImagePath", cardImagePath);
+                            command.Parameters.AddWithValue("@CardImagePath", card.cardImagePath);
                         }
-                        command.Parameters.AddWithValue("@DeckID", deckID);
+                        command.Parameters.AddWithValue("@DeckID", card.cardDeckId);
                         command.ExecuteNonQuery();
                     }
                 }
@@ -92,27 +90,6 @@ namespace SmaFlaCa_DAL.Repositories
                 try
                 {
                     connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
-                    using (var command = new SqlCommand("DELETE FROM Flashcards WHERE CardID = @CardID", connection))
-                    {
-                        command.Parameters.AddWithValue("@CardID", cardId);
-                        command.ExecuteNonQuery();
-                    }
-                }
-                catch (Exception e)
-                {
-                    Console.WriteLine(e.Message);
-                }
-            }
-
-        public void DeleteFlashcard(int cardId)
-        {
-            using (var connection = new SqlConnection(connectionString))
-            {
-                try
-                {
-                    connection.Open();
-                    Console.WriteLine("Connection opened successfully.");
                     using (var command = new SqlCommand("DELETE FROM Flashcards WHERE CardID = @CardID", connection))
                     {
                         command.Parameters.AddWithValue("@CardID", cardId);
@@ -125,7 +102,35 @@ namespace SmaFlaCa_DAL.Repositories
                 }
             }
         }
-
+        public void UpdateFlashcard(Flashcard card)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("UPDATE Flashcards SET Question = @updatedCardQuestion, Answer = @updatedCardAnswer, CardImagePath = @updatedCardImagePath WHERE CardID = @originalCardId", connection))
+                    {
+                        command.Parameters.AddWithValue("@originalCardId", card.cardId);
+                        command.Parameters.AddWithValue("@updatedCardQuestion", card.question);
+                        command.Parameters.AddWithValue("@updatedCardAnswer", card.answer);
+                        if (card.cardImagePath == null)
+                        {
+                            command.Parameters.AddWithValue("@updatedCardImagePath", DBNull.Value);
+                        }
+                        else
+                        {
+                            command.Parameters.AddWithValue("@updatedCardImagePath", card.cardImagePath);
+                        }
+                        command.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+            }
+        }
     }
 }
  
