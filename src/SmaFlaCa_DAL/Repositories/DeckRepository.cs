@@ -64,7 +64,7 @@ namespace SmaFlaCa_DAL.Repositories
                 return decks;
             }
         }
-        public bool CreateDeck(Deck deck)
+        public void CreateDeck(Deck deck)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -92,18 +92,16 @@ namespace SmaFlaCa_DAL.Repositories
                         }
                         command.ExecuteNonQuery();
                     }
-                    return true;
                 }
                       
                 catch (Exception e)
                 {
                     Console.WriteLine(e.Message);
-                    return false;
                 }
             }
         }
 
-        public bool DeleteDeck(int deckId)
+        public void DeleteDeck(int deckId)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -114,17 +112,15 @@ namespace SmaFlaCa_DAL.Repositories
                     {
                         command.Parameters.AddWithValue("@deckId", deckId);
                         command.ExecuteNonQuery();
-                    }
-                    return true;    
+                    } 
                 }
                 catch (Exception e)
                 {
                     Console.WriteLine(e.Message);
-                    return false;
                 }
             }
         }
-        public bool UpdateDeck(Deck deck)
+        public void UpdateDeck(Deck deck)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -153,12 +149,10 @@ namespace SmaFlaCa_DAL.Repositories
                         }
                         command.ExecuteNonQuery();
                     }
-                    return true;
                 }
                 catch (Exception e)
                 {
                     Console.WriteLine(e.Message);
-                    return false;
                 }
             }
         }

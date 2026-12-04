@@ -18,17 +18,17 @@ namespace SmaFlaCa_BLL.Services
         {
             return deckRepository.GetAllDecks();
         }
-        public bool CreateDeck(Deck deck)
+        public void CreateDeck(Deck deck)
         {
-            return deckRepository.CreateDeck(deck);
+            deckRepository.CreateDeck(deck);
         }
-        public bool DeleteDeck(int deckId)
+        public void DeleteDeck(int deckId)
         {
-            return deckRepository.DeleteDeck(deckId);
+            deckRepository.DeleteDeck(deckId);
         }
-        public bool UpdateDeck(Deck deck)
+        public void UpdateDeck(Deck deck)
         {
-            return deckRepository.UpdateDeck(deck);
+            deckRepository.UpdateDeck(deck);
         }
     }
 }

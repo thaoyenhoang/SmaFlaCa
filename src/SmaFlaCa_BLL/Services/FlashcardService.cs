@@ -15,9 +15,9 @@ namespace SmaFlaCa_BLL.Services
         {
             this.flashcardRepository = flashcardRepository;
         }
-        public List<Flashcard> GetAllFlashcards(int deckID)
+        public List<Flashcard> GetAllFlashcardsInDeck(int deckID)
         {
-            return this.flashcardRepository.GetAllFlashcards(deckID);
+            return this.flashcardRepository.GetAllFlashcardsInDeck(deckID);
         }
         public void CreateFlashcard(Flashcard card)
         {

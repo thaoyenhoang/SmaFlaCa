@@ -7,7 +7,7 @@ namespace SmaFlaCa_IBLL.Interfaces
 {
     public interface IFlashcardService
     {
-        List<Flashcard> GetAllFlashcards(int deckID);
+        List<Flashcard> GetAllFlashcardsInDeck(int deckID);
         void CreateFlashcard(Flashcard card);
 
         void DeleteFlashcard(int cardId);
