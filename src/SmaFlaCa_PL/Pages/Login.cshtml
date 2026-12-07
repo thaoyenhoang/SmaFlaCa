@@ -2,6 +2,8 @@
 @model SmaFlaCa_PL.Pages.LoginModel
 @{
     ViewData["Title"] = "Login";
+    ViewData["HideNav"] = true;
+
 }
 <form method="post">
     <div class="form-field">
@@ -25,10 +27,10 @@
     </div>
 
     <button type="submit" asp-page-handler="Login" class="btn btn-primary" id="loginButton">Log in</button>
-    <p class="signup-note">
-        Don’t have an account? <a href="/Register">Create one</a>
-    </p>
 </form>
+<p class="signup-note">
+    Don’t have an account? <a href="/Register">Create one</a>
+</p>
 
 
     

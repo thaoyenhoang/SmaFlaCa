@@ -37,7 +37,7 @@ namespace SmaFlaCa_BLL.Services
             PasswordVerificationResult result = passwordHasher.VerifyHashedPassword(user, user.passwordHash, password);
             return result == PasswordVerificationResult.Failed ? null : user;
         }
-        public void CreateUserAsync(User user)
+        public void CreateUser(User user)
         {
             authenticationRepository.CreateUser(user);
         }

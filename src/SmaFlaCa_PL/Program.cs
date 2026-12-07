@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using SmaFlaCa_BLL.Services;
 using SmaFlaCa_DAL.Repositories;
@@ -24,6 +25,14 @@ try
         _ => new UserAuthenticationRepository(connectionString));
     builder.Services.AddScoped<IUserAuthenticationService, UserAuthenticationService>();
     builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+    builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Login";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    });
 }
 catch (Exception e)
 {

@@ -10,6 +10,7 @@ namespace SmaFlaCa_IBLL.Interfaces
     {
         User GetUserByEmailOrUserName(string identifier);
         User ValidateUserCredentials(string identifier, string password);
+        void CreateUser(User user);
         bool IsUserEmailAlreadyExists(string email);
         bool IsUserNameAlreadyExists(string userName);
 
