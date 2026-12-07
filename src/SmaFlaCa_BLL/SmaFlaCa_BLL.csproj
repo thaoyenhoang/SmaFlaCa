@@ -8,7 +8,9 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
-    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+	<FrameworkReference Include="Microsoft.AspNetCore.App" />
+
+	  <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
   </ItemGroup>
 

@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using SmaFlaCa_BLL.Services;
 using SmaFlaCa_DAL.Repositories;
+using SmaFlaCa_Domain.Models;
 using SmaFlaCa_IBLL.Interfaces;
 using SmaFlaCa_IDAL.Interfaces;
 var builder = WebApplication.CreateBuilder(args);
@@ -18,9 +20,10 @@ try
     builder.Services.AddScoped<IFeedbackRepository>(
       _ => new FeedbackRepository(connectionString));
     builder.Services.AddScoped<IFeedbackService, FeedbackService>();
-    builder.Services.AddScoped<IAuthenticationRepository>(
-        _ => new AuthenticationRepository(connectionString));
-    builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+    builder.Services.AddScoped<IUserAuthenticationRepository>(
+        _ => new UserAuthenticationRepository(connectionString));
+    builder.Services.AddScoped<IUserAuthenticationService, UserAuthenticationService>();
+    builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 }
 catch (Exception e)
 {
