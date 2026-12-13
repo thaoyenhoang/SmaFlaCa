@@ -1,5 +1,4 @@
-﻿
-//Flip card
+﻿//Flip card
  const cards = document.querySelectorAll(".flashcard-content");
 
  cards.forEach(card => {
@@ -13,17 +12,23 @@
     const progress = document.getElementById("cardProgress");
     const feedbackForm = document.getElementById("feedbackForm");
     const submitFeedbackButton = document.getElementById("submitFeedback");
+    const cardReviewForm = document.getElementById("cardReviewForm");
+    const submitCardReviewButton = document.getElementById("submitCardReview");
 
 
     let currentIndex = 0;
 
     ratingButtons.forEach(button => {
-        button.addEventListener("click", () => {
+        button.addEventListener("click", async () => {
             const currentCard = cards[currentIndex];
             const cardId = currentCard.querySelector(".flashcard-front").dataset.id;
-
-            updateCardRating(cardId, button.dataset.rating);
-
+            try {
+                const review = await createCardReview();
+                await updateCardRating(cardId, button.dataset.rating, review.reviewId);
+            }
+            catch (error) {
+                throw new Error("Error occurred while creating card review or updating card rating: " + error.message);
+            }
             currentCard.hidden = true;
             currentIndex++;
 
@@ -42,27 +47,34 @@
         });
     });
 
- function updateCardRating(cardId, rating) {
-     document.getElementById("ratedCardId").value = cardId;
+async function updateCardRating(cardId, rating, reviewId) {
+    document.getElementById("ratedCardId").value = cardId;
      document.getElementById("cardRating").value = rating;
-     submitFeedbackButton.click();
- }
-feedbackForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
+     document.getElementById("feedbackReviewId").value = reviewId;
     try {
-        const result = document.getElementById("result");
+       
         const response = await fetch(feedbackForm.action, {
             method: "POST",
             body: new FormData(feedbackForm)
         });
 
-        if (!response.ok) {
-            result.textContent = data.message ?? "Could not save feedback.";
-            return;
-        }
-        feedbackForm.reset();
-    } catch {
-        result.textContent = "The request could not be completed.";
+        return response.json();
+        
     }
-});
+    catch (error) {
+        throw new Error("Error occurred while updating card rating: " + error.message);
+    }
+};
+
+async function createCardReview() {
+    try {
+        const response = await fetch(cardReviewForm.action, {
+            method: "POST",
+            body: new FormData(cardReviewForm)
+        });
+        return response.json();
+    }
+    catch (error) {
+        throw new Error("Error occurred while creating card review: " + error.message);
+    }
+};

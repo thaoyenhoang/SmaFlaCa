@@ -7,7 +7,7 @@ namespace SmaFlaCa_IDAL.Interfaces
     public interface IFeedbackRepository
     {
         Feedback GetFeedbackByCardId(int cardID);
-        void CreateFeedback(Feedback feedback);
-        void UpdateFeedback(Feedback feedback);
+        void CreateFeedback(Feedback feedback, int cardReviewId);
+        void UpdateFeedback(Feedback feedback, int cardReviewId);
     }
 }

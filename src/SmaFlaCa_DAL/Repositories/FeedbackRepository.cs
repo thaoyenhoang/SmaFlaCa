@@ -43,17 +43,18 @@ namespace SmaFlaCa_DAL.Repositories
                 return feedback;
             }
         }
-        public void CreateFeedback(Feedback feedback)
+        public void CreateFeedback(Feedback feedback, int cardReviewId)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("INSERT INTO Feedback (CardRating, CardID) VALUES (@CardRating, @CardID)", connection))
+                    using (var command = new SqlCommand("INSERT INTO Feedback (CardRating, CardID, ReviewID) VALUES (@CardRating, @CardID, @ReviewID)", connection))
                     {
                         command.Parameters.AddWithValue("@CardRating", feedback.cardRating);
                         command.Parameters.AddWithValue("@CardID", feedback.cardId);
+                        command.Parameters.AddWithValue("@ReviewID", cardReviewId);
                         command.ExecuteNonQuery();
                     }
                 }
@@ -63,16 +64,17 @@ namespace SmaFlaCa_DAL.Repositories
                 }
             }
         }
-        public void UpdateFeedback(Feedback feedback)
+        public void UpdateFeedback(Feedback feedback, int cardReviewId)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("UPDATE Feedback SET CardRating = @CardRating WHERE FeedbackID = @FeedbackID", connection))
+                    using (var command = new SqlCommand("UPDATE Feedback SET CardRating = @CardRating, ReviewID = @ReviewID WHERE FeedbackID = @FeedbackID", connection))
                     {
                         command.Parameters.AddWithValue("@CardRating", feedback.cardRating);
+                        command.Parameters.AddWithValue("@ReviewID", cardReviewId);
                         command.Parameters.AddWithValue("@FeedbackID", feedback.feedbackId);
                         command.ExecuteNonQuery();
                     }

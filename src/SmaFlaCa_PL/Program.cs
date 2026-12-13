@@ -12,15 +12,19 @@ builder.Services.AddRazorPages();
 try
 {
     var connectionString = builder.Configuration.GetConnectionString("FlashcardDB");
+
     builder.Services.AddScoped<IDeckRepository>(
     _ => new DeckRepository(connectionString));
     builder.Services.AddScoped<IDeckService, DeckService>();
+
     builder.Services.AddScoped<IFlashcardRepository>(
         _ => new FlashcardRepository(connectionString));
     builder.Services.AddScoped<IFlashcardService, FlashcardService>();
+
     builder.Services.AddScoped<IFeedbackRepository>(
       _ => new FeedbackRepository(connectionString));
     builder.Services.AddScoped<IFeedbackService, FeedbackService>();
+
     builder.Services.AddScoped<IUserAuthenticationRepository>(
         _ => new UserAuthenticationRepository(connectionString));
     builder.Services.AddScoped<IUserAuthenticationService, UserAuthenticationService>();
@@ -33,6 +37,10 @@ try
         options.Cookie.HttpOnly = true;
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     });
+
+    builder.Services.AddScoped<ICardReviewRepository>(
+        _ => new CardReviewRepository(connectionString));
+    builder.Services.AddScoped<ICardReviewService, CardReviewService>();
 }
 catch (Exception e)
 {

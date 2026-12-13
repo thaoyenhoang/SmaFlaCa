@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Study Cards";
 }
+@using System.Security.Claims
     <div class="deck-page">
         <a asp-page="/DeckDetails" asp-route-id="@Model.deck.deckId" class="back-link">← &nbsp; Back to Deck</a>
 >
@@ -47,15 +48,23 @@
         {
             <p>No flashcards in this deck yet.</p>
         }
-
-    </div>
     <div id="result"></div>
+    </div>
+    
 
-    <form method="POST" id="feedbackForm" asp-page-handler="CreateFeedback">
-     <input asp-for="feedback.cardId" type="hidden" id="ratedCardId" />
-     <input asp-for="feedback.cardRating" type="hidden" id="cardRating" />
-     <button type="submit" id="submitFeedback" style="display:none">Add Feedback</button>
- </form>
+<form method="POST" id="feedbackForm" asp-page-handler="CreateFeedback">
+    <input asp-for="feedback.cardId" type="hidden" id="ratedCardId" />
+    <input asp-for="feedback.cardRating" type="hidden" id="cardRating" />
+    <input asp-for="cardReview.reviewId" id="feedbackReviewId" type="hidden" />
+    <button type="submit" id="submitFeedback" style="display:none">Add Feedback</button>
+</form>
+
+<form method="POST" id="cardReviewForm" asp-page-handler="CreateCardReview">
+    <input asp-for="cardReview.currentReviewDate" type="hidden" id="currentReviewDate" value="@DateOnly.FromDateTime(DateTime.Now)" />
+    <input asp-for="cardReview.userId" type="hidden" id="cardReviewUserId" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />
+    <input asp-for="cardReview.deckId" type="hidden" id="cardReviewDeckId" value="@Model.deck.deckId" />
+    <button type="submit" id="submitCardReview" style="display:none">Add Card Review</button>
+</form>
 
 
 @section Styles {
