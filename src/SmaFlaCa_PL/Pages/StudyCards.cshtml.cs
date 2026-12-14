@@ -14,6 +14,7 @@ namespace SmaFlaCa_PL.Pages
 
         public List<Deck> decks { get; private set; }
         public List<Flashcard> flashcards { get; private set; }
+        public List<DateOnly> nextReviewDates { get; private set; } = new List<DateOnly>();
         public Deck? deck { get; private set; }
         [BindProperty]
         public Feedback feedback { get; set; }
@@ -34,6 +35,13 @@ namespace SmaFlaCa_PL.Pages
             decks = deckService.GetAllDecks();
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
             flashcards = flashcardService.GetAllFlashcardsInDeck(id);
+
+            foreach (var card in flashcards)
+            {
+                Feedback feedback = feedbackService.GetFeedbackByCardId(card.cardId);
+                CardReview review = cardReviewService.GetCardReviewById(feedback.feedbackReviewId);
+                nextReviewDates.Add(review.nextReviewDate);
+            }
 
             if (deck is null)
             {

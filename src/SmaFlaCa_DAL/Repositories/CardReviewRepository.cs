@@ -67,6 +67,7 @@ namespace SmaFlaCa_DAL.Repositories
                                 
                             }
                         }
+                        return review;
                     }
                 }
                 catch(Exception e)
