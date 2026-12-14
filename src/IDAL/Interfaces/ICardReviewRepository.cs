@@ -7,5 +7,7 @@ namespace SmaFlaCa_IDAL.Interfaces
     public interface ICardReviewRepository
     {
         int CreateCardReview(CardReview cardReview);
+        CardReview GetCardReviewById(int reviewId);
+        void UpdateNextReviewDate(CardReview cardReview);
     }
 }

@@ -8,7 +8,7 @@ namespace SmaFlaCa_PL.Pages
     public class StudyCardModel : PageModel
     {
         private IDeckService deckService;
-        private IFeedbackService studyCardService;
+        private IFeedbackService feedbackService;
         private IFlashcardService flashcardService;
         private ICardReviewService cardReviewService;
 
@@ -20,10 +20,10 @@ namespace SmaFlaCa_PL.Pages
         [BindProperty]
         public CardReview cardReview { get; set; }
 
-        public StudyCardModel(IDeckService deckService, IFeedbackService studyCardService, IFlashcardService flashcardService, ICardReviewService cardReviewService)
+        public StudyCardModel(IDeckService deckService, IFeedbackService feedbackService, IFlashcardService flashcardService, ICardReviewService cardReviewService)
         {
             this.deckService = deckService;
-            this.studyCardService = studyCardService;
+            this.feedbackService = feedbackService;
             this.flashcardService = flashcardService;
             this.cardReviewService = cardReviewService;
         }
@@ -52,7 +52,15 @@ namespace SmaFlaCa_PL.Pages
         }
         public IActionResult OnPostCreateFeedback()
         {
-            studyCardService.CreateFeedback(feedback, cardReview.reviewId);
+            Console.WriteLine(cardReview.reviewId);
+            feedbackService.CreateFeedback(feedback, cardReview.reviewId);
+            return new JsonResult(new { success = true, message = "Feedback submitted successfully." });
+        }
+        public IActionResult OnPostUpdateNextReviewDate()
+        {
+            Console.WriteLine(cardReview.reviewId);
+            CardReview updatedReview = cardReviewService.GetCardReviewById(cardReview.reviewId);
+            cardReviewService.UpdateNextReviewDate(updatedReview);
             return new JsonResult(new { success = true, message = "Feedback submitted successfully." });
         }
     }

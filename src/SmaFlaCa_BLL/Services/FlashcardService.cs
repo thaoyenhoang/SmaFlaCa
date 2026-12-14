@@ -31,5 +31,9 @@ namespace SmaFlaCa_BLL.Services
         {
             flashcardRepository.UpdateFlashcard(card);
         }
+        public Flashcard GetFlashcardById(int cardId)
+        {
+            return flashcardRepository.GetFlashcardById(cardId);
+        }
     }
 }

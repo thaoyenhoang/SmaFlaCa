@@ -30,8 +30,8 @@ namespace SmaFlaCa_DAL.Repositories
                             {
                                 int feedbackId = reader.GetInt32(0);
                                 string cardRating = reader.GetString(1);
-                                int cardId = reader.GetInt32(2);
-                                feedback= new Feedback(feedbackId, cardRating, cardId);
+                                int cardReviewId = reader.GetInt32(3);
+                                feedback= new Feedback(feedbackId, cardRating, cardID, cardReviewId);
                             }
                         }
                     }
@@ -83,6 +83,36 @@ namespace SmaFlaCa_DAL.Repositories
                 {
                     Console.WriteLine(e.Message);
                 }
+            }
+        }
+        public Feedback GetFeedbackByReviewId(int reviewId)
+        {
+            Feedback feedback = null;
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("SELECT * FROM Feedback WHERE ReviewID = @ReviewID", connection))
+                    {
+                        command.Parameters.AddWithValue("@ReviewId", reviewId);
+                        using (var reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int feedbackId = reader.GetInt32(0);
+                                string cardRating = reader.GetString(1);
+                                int cardId = reader.GetInt32(2);
+                                feedback = new Feedback(feedbackId, cardRating, cardId, reviewId);
+                            }
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+                return feedback;
             }
         }
     }

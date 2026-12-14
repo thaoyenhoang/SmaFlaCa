@@ -10,10 +10,15 @@
 //Move to next card
     const ratingButtons = document.querySelectorAll(".nextCardButton");
     const progress = document.getElementById("cardProgress");
+
     const feedbackForm = document.getElementById("feedbackForm");
     const submitFeedbackButton = document.getElementById("submitFeedback");
+
     const cardReviewForm = document.getElementById("cardReviewForm");
     const submitCardReviewButton = document.getElementById("submitCardReview");
+
+    const nextReviewDateForm = document.getElementById("nextReviewDateForm");
+    const submitNextReviewDateButton = document.getElementById("submitNextReviewDate");
 
 
     let currentIndex = 0;
@@ -25,6 +30,7 @@
             try {
                 const review = await createCardReview();
                 await updateCardRating(cardId, button.dataset.rating, review.reviewId);
+                await updateNextReviewDate(review.reviewId);
             }
             catch (error) {
                 throw new Error("Error occurred while creating card review or updating card rating: " + error.message);
@@ -76,5 +82,20 @@ async function createCardReview() {
     }
     catch (error) {
         throw new Error("Error occurred while creating card review: " + error.message);
+    }
+};
+
+
+async function updateNextReviewDate(reviewId) {
+    document.getElementById("nextDateReviewId").value = reviewId;
+    try {
+        const response = await fetch(nextReviewDateForm.action, {
+            method: "POST",
+            body: new FormData(nextReviewDateForm)
+        });
+        return response.json();
+    }
+    catch (error) {
+        throw new Error("Error occurred while updating next review date: " + error.message);
     }
 };

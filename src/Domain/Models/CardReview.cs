@@ -12,5 +12,20 @@ namespace SmaFlaCa_Domain.Models
         public int userId { get; set; }
         public int deckId { get; set; }
         public CardReview() { }
+        public CardReview(int reviewId, DateOnly currentReviewDate, DateOnly nextReviewDate, int userId, int deckId)
+        {
+            this.reviewId = reviewId;
+            this.currentReviewDate = currentReviewDate;
+            this.nextReviewDate = nextReviewDate;
+            this.userId = userId;
+            this.deckId = deckId;
+        }
+        public CardReview(int reviewId, DateOnly currentReviewDate, int userId, int deckId)
+        {
+            this.reviewId = reviewId;
+            this.currentReviewDate = currentReviewDate;
+            this.userId = userId;
+            this.deckId = deckId;
+        }
     }
 }

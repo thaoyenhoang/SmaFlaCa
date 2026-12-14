@@ -66,7 +66,10 @@
     <button type="submit" id="submitCardReview" style="display:none">Add Card Review</button>
 </form>
 
-
+<form method="POST" id="nextReviewDateForm" asp-page-handler="UpdateNextReviewDate">
+    <input asp-for="cardReview.reviewId" id="nextDateReviewId" type="hidden" />
+    <button type="submit" id="submitNextReviewDate" style="display:none">Update Date</button>
+</form>
 @section Styles {
     <link rel="stylesheet" href="~/css/studyCardPageStyle.css" asp-append-version="true" />
 }

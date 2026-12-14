@@ -11,5 +11,6 @@ namespace SmaFlaCa_IDAL.Interfaces
         void CreateFlashcard(Flashcard card);
         void DeleteFlashcard(int cardId);
         void UpdateFlashcard(Flashcard card);
+        Flashcard GetFlashcardById(int cardId);
     }
 }

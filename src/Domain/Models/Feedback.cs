@@ -9,12 +9,14 @@ namespace SmaFlaCa_Domain.Models
         public int feedbackId { get; set; }
         public string cardRating { get; set; }
         public int cardId { get; set; }
+        public int feedbackReviewId { get; set; }
         public Feedback() { }
-        public Feedback(int feedbackId, string cardRating, int cardId)
+        public Feedback(int feedbackId, string cardRating, int cardId, int feedbackReviewId)
         {
             this.feedbackId = feedbackId;
             this.cardRating = cardRating;
             this.cardId = cardId;
+            this.feedbackReviewId = feedbackReviewId;
         }
     }
 }

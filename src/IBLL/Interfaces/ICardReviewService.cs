@@ -8,5 +8,7 @@ namespace SmaFlaCa_IBLL.Interfaces
     public interface ICardReviewService
     {
         int CreateCardReview(CardReview cardReview);
+        void UpdateNextReviewDate(CardReview cardReview);
+        CardReview GetCardReviewById(int reviewId);
     }
 }
