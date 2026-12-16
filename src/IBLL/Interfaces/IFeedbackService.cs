@@ -8,8 +8,7 @@ namespace SmaFlaCa_IBLL.Interfaces
     public interface IFeedbackService
     {
         Feedback GetFeedbackByCardId(int cardID);
-        void CreateFeedback(Feedback feedback);
-        void UpdateFeedback(Feedback feedback);
+        void CreateFeedback(Feedback feedback, int cardReviewId);
 
     }
 }

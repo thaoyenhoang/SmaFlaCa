@@ -18,22 +18,18 @@ namespace SmaFlaCa_BLL.Services
         {
             return feedbackRepository.GetFeedbackByCardId(cardID);
         }
-        public void CreateFeedback(Feedback feedback)
+        public void CreateFeedback(Feedback feedback, int cardReviewId)
         {
             Feedback existingFeedback = GetFeedbackByCardId(feedback.cardId);
             if (existingFeedback != null)
             {
                 feedback.feedbackId = existingFeedback.feedbackId;
-                UpdateFeedback(feedback);
+                feedbackRepository.UpdateFeedback(feedback, cardReviewId);
             }
             else
             {
-                feedbackRepository.CreateFeedback(feedback);
+                feedbackRepository.CreateFeedback(feedback, cardReviewId);
             }
-        }
-        public void UpdateFeedback(Feedback feedback)
-        {
-            feedbackRepository.UpdateFeedback(feedback);
         }
     }
 }

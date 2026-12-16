@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="Domain_PL_BLL/Domain_PL_BLL.csproj" Id="c9696928-36a1-429c-b94b-54433c510e17" />
     <Project Path="src/Domain/SmaFlaCa_Domain.csproj" />
     <Project Path="src/IBLL/SmaFlaCa_IBLL.csproj" />
     <Project Path="src/IDAL/SmaFlaCa_IDAL.csproj" />

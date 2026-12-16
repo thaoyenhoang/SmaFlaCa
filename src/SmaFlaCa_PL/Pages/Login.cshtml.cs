@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using SmaFlaCa_Domain.DTOs;
@@ -53,7 +54,7 @@ namespace SmaFlaCa_PL.Pages
                        CookieAuthenticationDefaults.AuthenticationScheme,
                        new ClaimsPrincipal(identity));
 
-                return RedirectToPage("/Index");
+                return RedirectToPage("/Progress", new { id = user.userId });
             }
         }
     }

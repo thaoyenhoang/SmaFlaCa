@@ -8,28 +8,49 @@ namespace SmaFlaCa_PL.Pages
     public class StudyCardModel : PageModel
     {
         private IDeckService deckService;
-        private IFeedbackService studyCardService;
+        private IFeedbackService feedbackService;
         private IFlashcardService flashcardService;
+        private ICardReviewService cardReviewService;
 
         public List<Deck> decks { get; private set; }
         public List<Flashcard> flashcards { get; private set; }
+        public List<DateOnly> nextReviewDates { get; private set; } = new List<DateOnly>();
         public Deck? deck { get; private set; }
         [BindProperty]
         public Feedback feedback { get; set; }
+        [BindProperty]
+        public CardReview cardReview { get; set; }
 
-        public StudyCardModel(IDeckService deckService, IFeedbackService studyCardService, IFlashcardService flashcardService)
+        public StudyCardModel(IDeckService deckService, IFeedbackService feedbackService, IFlashcardService flashcardService, ICardReviewService cardReviewService)
         {
             this.deckService = deckService;
-            this.studyCardService = studyCardService;
+            this.feedbackService = feedbackService;
             this.flashcardService = flashcardService;
+            this.cardReviewService = cardReviewService;
         }
      
 
-        public IActionResult OnGet(int id)
+        public IActionResult OnGet(int userId,int id)
         {
-            decks = deckService.GetAllDecks();
+            decks = deckService.GetAllDecks(userId);
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
             flashcards = flashcardService.GetAllFlashcardsInDeck(id);
+
+            foreach (var card in flashcards)
+            {
+                Feedback feedback = feedbackService.GetFeedbackByCardId(card.cardId);
+                if (feedback == null)
+                {
+                    DateOnly tempNextReviewDate = DateOnly.FromDateTime(DateTime.Today);
+                    nextReviewDates.Add(tempNextReviewDate);
+
+                }
+                else
+                {
+                    CardReview review = cardReviewService.GetCardReviewById(feedback.feedbackReviewId);
+                    nextReviewDates.Add(review.nextReviewDate);
+                }
+            }
 
             if (deck is null)
             {
@@ -40,9 +61,23 @@ namespace SmaFlaCa_PL.Pages
                 return Page();
             }
         }
+     
+        public IActionResult OnPostCreateCardReview()
+        {
+            cardReview.reviewId = cardReviewService.CreateCardReview(cardReview);
+            return new JsonResult(new { success = true, reviewId=cardReview.reviewId, message = "Card review submitted successfully."});
+        }
         public IActionResult OnPostCreateFeedback()
         {
-            studyCardService.CreateFeedback(feedback);
+            Console.WriteLine(cardReview.reviewId);
+            feedbackService.CreateFeedback(feedback, cardReview.reviewId);
+            return new JsonResult(new { success = true, message = "Feedback submitted successfully." });
+        }
+        public IActionResult OnPostUpdateNextReviewDate()
+        {
+            Console.WriteLine(cardReview.reviewId);
+            CardReview updatedReview = cardReviewService.GetCardReviewById(cardReview.reviewId);
+            cardReviewService.UpdateNextReviewDate(updatedReview);
             return new JsonResult(new { success = true, message = "Feedback submitted successfully." });
         }
     }

@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Library";
 }
+@using System.Security.Claims
     <div class="library-heading">
         <h1>Library</h1>
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDeckModal">
@@ -26,7 +27,7 @@
                         <div class="mb-3">
                             <label for="deckTitle" class="form-label">Deck title <span class="input-asterisk">*</span>
                             </label>
-                            <input asp-for="deck.deckTitle" type="text" class="form-control" id="deckTitle" placeholder="Enter deck title" required>
+                            <input asp-for="deck.deckTitle" class="form-control" id="deckTitle" placeholder="Enter deck title" required>
                         </div>
                         <div class="mb-3">
                             <label for="deckDescription" class="form-label">Deck Description</label>
@@ -34,7 +35,8 @@
                         </div>
                         <div class="mb-3">
                             <label for="deckImagePath" class="form-label">Deck Image</label>
-                            <input asp-for="deck.deckImagePath"type="text" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
+                            <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
+                            <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -70,6 +72,7 @@
                         <p class="deck-description">@deck.deckDescription</p>
 
                         <a asp-page="/DeckDetails"
+                           asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
                            asp-route-id="@deck.deckId"
                            class="btn deck-details-button">
                             See Details

@@ -30,8 +30,8 @@ namespace SmaFlaCa_DAL.Repositories
                             {
                                 int feedbackId = reader.GetInt32(0);
                                 string cardRating = reader.GetString(1);
-                                int cardId = reader.GetInt32(2);
-                                feedback= new Feedback(feedbackId, cardRating, cardId);
+                                int cardReviewId = reader.GetInt32(3);
+                                feedback= new Feedback(feedbackId, cardRating, cardID, cardReviewId);
                             }
                         }
                     }
@@ -43,17 +43,18 @@ namespace SmaFlaCa_DAL.Repositories
                 return feedback;
             }
         }
-        public void CreateFeedback(Feedback feedback)
+        public void CreateFeedback(Feedback feedback, int cardReviewId)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("INSERT INTO Feedback (CardRating, CardID) VALUES (@CardRating, @CardID)", connection))
+                    using (var command = new SqlCommand("INSERT INTO Feedback (CardRating, CardID, ReviewID) VALUES (@CardRating, @CardID, @ReviewID)", connection))
                     {
                         command.Parameters.AddWithValue("@CardRating", feedback.cardRating);
                         command.Parameters.AddWithValue("@CardID", feedback.cardId);
+                        command.Parameters.AddWithValue("@ReviewID", cardReviewId);
                         command.ExecuteNonQuery();
                     }
                 }
@@ -63,16 +64,17 @@ namespace SmaFlaCa_DAL.Repositories
                 }
             }
         }
-        public void UpdateFeedback(Feedback feedback)
+        public void UpdateFeedback(Feedback feedback, int cardReviewId)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("UPDATE Feedback SET CardRating = @CardRating WHERE FeedbackID = @FeedbackID", connection))
+                    using (var command = new SqlCommand("UPDATE Feedback SET CardRating = @CardRating, ReviewID = @ReviewID WHERE FeedbackID = @FeedbackID", connection))
                     {
                         command.Parameters.AddWithValue("@CardRating", feedback.cardRating);
+                        command.Parameters.AddWithValue("@ReviewID", cardReviewId);
                         command.Parameters.AddWithValue("@FeedbackID", feedback.feedbackId);
                         command.ExecuteNonQuery();
                     }
@@ -81,6 +83,36 @@ namespace SmaFlaCa_DAL.Repositories
                 {
                     Console.WriteLine(e.Message);
                 }
+            }
+        }
+        public Feedback GetFeedbackByReviewId(int reviewId)
+        {
+            Feedback feedback = null;
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("SELECT * FROM Feedback WHERE ReviewID = @ReviewID", connection))
+                    {
+                        command.Parameters.AddWithValue("@ReviewId", reviewId);
+                        using (var reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int feedbackId = reader.GetInt32(0);
+                                string cardRating = reader.GetString(1);
+                                int cardId = reader.GetInt32(2);
+                                feedback = new Feedback(feedbackId, cardRating, cardId, reviewId);
+                            }
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+                return feedback;
             }
         }
     }
