@@ -9,7 +9,7 @@
     display: inline-block;
     margin-bottom: 24px;
     color: #647875;
-    font-size: 14px;
+    font-size: 1rem;
     text-decoration: none;
 }
 
@@ -64,14 +64,14 @@
 
     .deck-heading h1 {
         margin: 0 0 4px;
-        font-size: 28px;
+        font-size: 1.5rem;
         font-weight: 700;
     }
 
     .deck-heading p {
         margin: 0;
         color: #71817d;
-        font-size: 14px;
+        font-size: 1.25rem;
     }
 
 .deck-stat {
@@ -88,7 +88,7 @@
 
     .deck-stat span {
         color: #60716d;
-        font-size: 12px;
+        font-size: 1rem;
     }
 
     .deck-stat strong {
@@ -110,11 +110,13 @@
     border-radius: 9px;
     background: #f4f9f7;
     color: #354943;
-    font-size: 13px;
+    font-size: 1.1rem;
     cursor: pointer;
+    text-decoration:none;
 }
 .deck-button svg{
     margin-bottom: 2px;
+
 }
 
 .deck-button-primary {
@@ -136,7 +138,7 @@
     .card-heading h2 {
         margin: 0;
         color: #171b28;
-        font-size: 1.25rem;
+        font-size: 1.5rem;
         font-weight: 700;
     }
 
@@ -192,7 +194,7 @@
     width: 22px;
     flex: 0 0 22px;
     color: #788681;
-    font-size: 12px;
+    font-size: 1.2rem;
     text-align: center;
 }
 
@@ -212,7 +214,7 @@
     .flashcard-content h3 {
         overflow: hidden;
         margin: 0 0 3px;
-        font-size: 13px;
+        font-size: 1.2rem;
         font-weight: 600;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -222,7 +224,7 @@
         overflow: hidden;
         margin: 0;
         color: #7a8783;
-        font-size: 12px;
+        font-size: 1rem;
         text-overflow: ellipsis;
         white-space: nowrap;
     }

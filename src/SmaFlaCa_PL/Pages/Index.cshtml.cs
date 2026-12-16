@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using SmaFlaCa_Domain.Models;
 using SmaFlaCa_IBLL.Interfaces;
+using System.Security.Claims;
 
 namespace SmaFlaCa_PL.Pages
 {
@@ -31,8 +33,9 @@ namespace SmaFlaCa_PL.Pages
             else
             {
                 decks = deckService.GetAllDecks(id);
-
                 return Page();
+
+                //return RedirectToPage("/Index", new { id = User.FindFirst(ClaimTypes.NameIdentifier)?.Value });
             }
         }
         public IActionResult OnPostCreate()

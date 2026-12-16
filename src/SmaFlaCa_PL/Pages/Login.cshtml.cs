@@ -10,7 +10,6 @@ using System.Security.Claims;
 
 namespace SmaFlaCa_PL.Pages
 {
-    [AllowAnonymous]
     public class LoginModel : PageModel
     {
         private readonly IUserAuthenticationService authenticationService;

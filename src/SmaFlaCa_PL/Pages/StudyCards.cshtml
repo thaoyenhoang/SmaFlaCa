@@ -5,8 +5,7 @@
 }
 @using System.Security.Claims
     <div class="deck-page">
-        <a asp-page="/DeckDetails" asp-route-id="@Model.deck.deckId" class="back-link">← &nbsp; Back to Deck</a>
->
+    <a asp-page="/DeckDetails" asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" asp-route-id="@Model.deck.deckId" class="back-link">← &nbsp; Back to Deck</a>
 
            
             <div class="card-list">
