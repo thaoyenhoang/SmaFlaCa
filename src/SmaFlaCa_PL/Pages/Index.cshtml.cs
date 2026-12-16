@@ -24,7 +24,7 @@ namespace SmaFlaCa_PL.Pages
             this.deckService = deckService;
         }
 
-        public IActionResult OnGet(int id)
+        public IActionResult OnGet()
         {
             if (User.Identity?.IsAuthenticated != true)
             {
@@ -32,24 +32,8 @@ namespace SmaFlaCa_PL.Pages
             }
             else
             {
-                decks = deckService.GetAllDecks(id);
-                return Page();
-
-                //return RedirectToPage("/Index", new { id = User.FindFirst(ClaimTypes.NameIdentifier)?.Value });
+                return RedirectToPage("/Progress", new { id = User.FindFirst(ClaimTypes.NameIdentifier)?.Value });
             }
-        }
-        public IActionResult OnPostCreate()
-        {
-            deckService.CreateDeck(deck, userId);
-            return RedirectToPage("/Index", new {id=userId});
-        }
-        public async Task<IActionResult> OnPostSignOutAsync()
-        {
-            await HttpContext.SignOutAsync(
-                CookieAuthenticationDefaults.AuthenticationScheme);
-
-            return RedirectToPage("/Login");
-
         }
 
     }
