@@ -3,8 +3,9 @@
 @{
     ViewData["Title"] = "Deck Details";
 }
+@using System.Security.Claims
 <div class="deck-page">
-        <a asp-page="/Index" class="back-link">← &nbsp; Back to Library</a>
+    <a asp-page="/Index" asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" class="back-link">← &nbsp; Back to Library</a>
 
         <section class="deck-header">
             <div class="deck-image-wrap">
@@ -34,7 +35,7 @@
             <button type="button"
                     class="deck-button
                     deck-button-primary">
-                <a asp-page="/StudyCards"
+                <a asp-page="/StudyCards" asp-route-userid =""
                asp-route-id="@Model.deck.deckId"
                class="btn deck-details-button">
                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
@@ -72,6 +73,7 @@
                                     <label for="updatedDeckImagePath" class="form-label">Deck Image</label>
                                     <input asp-for="updatedDeck.deckImagePath"type="text" class="form-control" id="updatedDeckImagePath" value="@Model.deck.deckImagePath" placeholder="Enter deck image URL">
                                     <input asp-for="updatedDeck.deckId" type="hidden" id="originalDeckId" value="@Model.deck.deckId" />
+                                    <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
                                 </div>
                             </>
                         </div>
@@ -134,6 +136,7 @@
                                 <label for="cardImagePath" class="form-label">Card Image</label>
                                 <input asp-for="card.cardImagePath"type="text" class="form-control" id="cardImagePath" placeholder="Enter card image URL" />
                                 <input asp-for="card.cardDeckId" type="hidden" id="newCardDeckId" value="@Model.deck.deckId" />
+                                <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
                             </div>
                         </div>
                         <div class="modal-footer">
@@ -177,7 +180,7 @@
                                 </svg>
                             </button>
 
-                            <div class="modal fade" id="editCardModal-@card.cardId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                            <div class="modal fade editCardModal" id="editCardModal-@card.cardId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-centered">
                                     <div class="modal-content">
                                         <form method="post">
@@ -199,6 +202,7 @@
                                                     <input asp-for ="card.cardImagePath" type="text" class="form-control" id="updatedCardImagePath" value="@card.cardImagePath">
                                                     <input asp-for="card.cardId"type="hidden" id="originalCardId" value="@card.cardId" />
                                                     <input asp-for="card.cardDeckId" type="hidden" id="originalDeckId" value="@Model.deck.deckId" />
+                                                    <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
@@ -229,6 +233,7 @@
    
 <form method="POST">
     <input type="hidden" id="selectedDeckId" name="selectedDeckId" />
+    <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />
     <button type="submit" id="submitDeleteDeck" asp-page-handler="DeleteDeck" style="display:none">Delete</button>
 </form>
 
@@ -236,6 +241,7 @@
     <form method="POST">
         <input type="hidden" id="selectedDeckId" name="selectedDeckId" value="@Model.deck.deckId" />
         <input type="hidden" id="selectedCardId" name="selectedCardId" />
+        <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
         <button type="submit" id="submitDeleteCard" asp-page-handler="DeleteFlashcard" style="display:none">Delete</button>
     </form>
 

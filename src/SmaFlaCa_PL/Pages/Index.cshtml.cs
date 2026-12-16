@@ -14,13 +14,15 @@ namespace SmaFlaCa_PL.Pages
         public List<Deck> decks { get; private set; }
         [BindProperty]
         public Deck? deck { get; set; }
+        [BindProperty]
+        public int userId { get; set; }
 
         public IndexModel(IDeckService deckService)
         {
             this.deckService = deckService;
         }
 
-        public IActionResult OnGet()
+        public IActionResult OnGet(int id)
         {
             if (User.Identity?.IsAuthenticated != true)
             {
@@ -28,15 +30,15 @@ namespace SmaFlaCa_PL.Pages
             }
             else
             {
-                decks = deckService.GetAllDecks();
+                decks = deckService.GetAllDecks(id);
 
                 return Page();
             }
         }
         public IActionResult OnPostCreate()
         {
-            deckService.CreateDeck(deck);
-            return RedirectToPage();
+            deckService.CreateDeck(deck, userId);
+            return RedirectToPage("/Index", new {id=userId});
         }
         public async Task<IActionResult> OnPostSignOutAsync()
         {

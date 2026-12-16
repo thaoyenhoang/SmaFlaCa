@@ -32,15 +32,24 @@ namespace SmaFlaCa_PL.Pages
 
         public IActionResult OnGet(int id)
         {
-            decks = deckService.GetAllDecks();
+            //decks = deckService.GetAllDecks();
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
             flashcards = flashcardService.GetAllFlashcardsInDeck(id);
 
             foreach (var card in flashcards)
             {
                 Feedback feedback = feedbackService.GetFeedbackByCardId(card.cardId);
-                CardReview review = cardReviewService.GetCardReviewById(feedback.feedbackReviewId);
-                nextReviewDates.Add(review.nextReviewDate);
+                if (feedback == null)
+                {
+                    DateOnly tempNextReviewDate = DateOnly.FromDateTime(DateTime.Today);
+                    nextReviewDates.Add(tempNextReviewDate);
+
+                }
+                else
+                {
+                    CardReview review = cardReviewService.GetCardReviewById(feedback.feedbackReviewId);
+                    nextReviewDates.Add(review.nextReviewDate);
+                }
             }
 
             if (deck is null)

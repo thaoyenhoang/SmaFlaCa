@@ -14,7 +14,7 @@ namespace SmaFlaCa_DAL.Repositories
         {
             this.connectionString = connectionString;
         }
-        public List<Deck> GetAllDecks()
+        public List<Deck> GetAllDecks(int userId)
         {
             List<Deck> decks = new List<Deck>();
             using (var connection = new SqlConnection(connectionString))
@@ -22,8 +22,9 @@ namespace SmaFlaCa_DAL.Repositories
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("SELECT * FROM DECK", connection))
+                    using (var command = new SqlCommand("SELECT * FROM DECK WHERE UserID = @UserID", connection))
                     {
+                        command.Parameters.AddWithValue("@UserID", userId);
                         using (var reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -64,16 +65,17 @@ namespace SmaFlaCa_DAL.Repositories
                 return decks;
             }
         }
-        public void CreateDeck(Deck deck)
+        public void CreateDeck(Deck deck, int userID)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("INSERT INTO DECK (deckTitle, deckDescription, deckImagePath) VALUES (@deckTitle, @deckDescription, @deckImagePath)", connection))
+                    using (var command = new SqlCommand("INSERT INTO DECK (deckTitle, deckDescription, deckImagePath, userID ) VALUES (@deckTitle, @deckDescription, @deckImagePath, @userID)", connection))
                     {
                         command.Parameters.AddWithValue("@deckTitle", deck.deckTitle);
+                        command.Parameters.AddWithValue("@userID", userID);
                         if (deck.deckDescription == null)
                         {
                             command.Parameters.AddWithValue("@deckDescription", DBNull.Value);
