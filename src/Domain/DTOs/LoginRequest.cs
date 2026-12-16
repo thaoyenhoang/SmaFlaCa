@@ -9,12 +9,10 @@ namespace SmaFlaCa_Domain.DTOs
     {
         [Required]
         [DataType(DataType.EmailAddress)]
-        public string? email { get; set; }
+        public string? emailOrUsername { get; set; }
 
         [Required]
         [DataType(DataType.Password)]
-        [MinLength(6), MaxLength(100)]
-
         public string? password { get; set; }
         public LoginRequest() { }
     }

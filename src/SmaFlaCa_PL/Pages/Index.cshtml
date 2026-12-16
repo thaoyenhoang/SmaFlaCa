@@ -85,6 +85,9 @@
         <ul class="pagination justify-content-center" id="deckPagination"></ul>
     </nav>
 
+<form method="post" asp-page-handler="SignOut">
+    <button type="submit">Sign out</button>
+</form>
 
 @section Styles {
     <link rel="stylesheet" href="~/css/libraryStyle.css" asp-append-version="true" />
