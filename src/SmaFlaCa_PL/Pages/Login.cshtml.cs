@@ -51,8 +51,14 @@ namespace SmaFlaCa_PL.Pages
                     claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
                 await HttpContext.SignInAsync(
-                       CookieAuthenticationDefaults.AuthenticationScheme,
-                       new ClaimsPrincipal(identity));
+                 CookieAuthenticationDefaults.AuthenticationScheme,
+                 new ClaimsPrincipal(identity),
+                 new AuthenticationProperties
+                 {
+                     IsPersistent = true,
+                     ExpiresUtc = DateTimeOffset.UtcNow.AddDays(14)
+                 });
+
 
                 return RedirectToPage("/Progress", new { id = user.userId });
             }
