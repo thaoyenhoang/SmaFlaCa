@@ -38,26 +38,46 @@
             catch (error) {
                 throw new Error("Error occurred while creating card review or updating card rating: " + error.message);
             }
+
             reviewedCardsCount = currentIndex +1;
             updateStudyProgressBar(reviewedCardsCount);
             
             currentCard.hidden = true;
             currentIndex++;
+            showCurrentCard();
 
-            if (currentIndex < cards.length) {
-                cards[currentIndex].hidden = false;
-                progress.textContent =
-                    `${currentIndex} / ${cards.length}`;
-            } else {
-                progress.textContent = "You’ve reviewed all the cards!";
-                ratingButtons.forEach(button => {
-                    button.hidden = true;
-                });
-            }
-            
-            
         });
     });
+document.querySelector("#studyAgainButton")?.addEventListener("click", () => {
+    currentIndex = 0;
+
+    document.querySelector(".card-list").hidden = false;
+    progressFill.style.width = `0%`;
+ 
+    ratingButtons.forEach(button => {
+        button.hidden = false;
+    });
+
+    completionPanel.hidden = true;
+    showCurrentCard();
+});
+
+function showCurrentCard() {
+    if (currentIndex < cards.length) {
+        cards[currentIndex].hidden = false;
+        progress.textContent = `${currentIndex} / ${cards.length}`;
+    }
+    else {
+        progress.textContent = `${currentIndex} / ${cards.length}`;
+        document.querySelector(".card-list").hidden = true;
+
+        ratingButtons.forEach(button => {
+            button.hidden = true;
+        });
+
+        completionPanel.hidden = false;
+    }
+}
 
 async function updateCardRating(cardId, rating, reviewId) {
     document.getElementById("ratedCardId").value = cardId;
