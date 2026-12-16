@@ -20,28 +20,34 @@
     const nextReviewDateForm = document.getElementById("nextReviewDateForm");
     const submitNextReviewDateButton = document.getElementById("submitNextReviewDate");
 
-
+    const progressFill = document.getElementById("studyProgressFill");
     let currentIndex = 0;
+    let reviewedCardsCount = Number(progressFill.dataset.count);
 
     ratingButtons.forEach(button => {
         button.addEventListener("click", async () => {
             const currentCard = cards[currentIndex];
             const cardId = currentCard.querySelector(".flashcard-front").dataset.id;
+            
             try {
                 const review = await createCardReview();
                 await updateCardRating(cardId, button.dataset.rating, review.reviewId);
                 await updateNextReviewDate(review.reviewId);
+             
             }
             catch (error) {
                 throw new Error("Error occurred while creating card review or updating card rating: " + error.message);
             }
+            reviewedCardsCount = currentIndex +1;
+            updateStudyProgressBar(reviewedCardsCount);
+            
             currentCard.hidden = true;
             currentIndex++;
 
             if (currentIndex < cards.length) {
                 cards[currentIndex].hidden = false;
                 progress.textContent =
-                    `Card ${currentIndex + 1} of ${cards.length}`;
+                    `${currentIndex} / ${cards.length}`;
             } else {
                 progress.textContent = "You’ve reviewed all the cards!";
                 ratingButtons.forEach(button => {
@@ -99,3 +105,14 @@ async function updateNextReviewDate(reviewId) {
         throw new Error("Error occurred while updating next review date: " + error.message);
     }
 };
+
+function updateStudyProgressBar(reviewedCardsCount) {
+    const total = Number(progressFill.dataset.total);
+
+    const percent = total > 0
+        ? (reviewedCardsCount / total) * 100
+        : 0;
+
+    progressFill.style.width = `${percent}%`;
+}
+

@@ -4,53 +4,66 @@
     ViewData["Title"] = "Study Cards";
 }
 @using System.Security.Claims
-    <div class="deck-page">
+  <div class="study-page">
     <a asp-page="/DeckDetails" asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" asp-route-id="@Model.deck.deckId" class="back-link">← &nbsp; Back to Deck</a>
-
-           
-            <div class="card-list">
-                @for (var i = 0; i < Model.flashcards.Count; i++)
-                {
-                    var card = Model.flashcards[i];
-                    var nextReviewDate = Model.nextReviewDates[i];
-
-                 
-                <button type="button" class="flashcard-content" hidden="@(i != 0)">
-                    <div class="flashcard-front" data-id="@card.cardId">
-                                <h3>@card.question and @nextReviewDate</h3>
-                            </div>
-                            <div class="flashcard-back">
-                                <p>@card.answer</p>
-                            </div>
-                    </button>
-                   
-                }
+    <div class="study-progress">
+        <div class="study-progress-track">
+            <div class="study-progress-fill" id="studyProgressFill" style="width:0%" data-total="@Model.flashcards.Count" data-count="@Model.reviewedCardsCount">
             </div>
-    
-
-        @if (Model.flashcards.Count > 0)
-        {
-            <p id="cardProgress">
-                Card 1 of @Model.flashcards.Count
-            </p>
-
-            <button type="button" class="nextCardButton"data-rating="Bad">
-                Bad
-            </button>
-            <button type="button" class="nextCardButton" data-rating="Good">
-                Good
-            </button>
-            <button type="button" class="nextCardButton" data-rating="Easy">
-                Easy
-            </button>
-        }
-        else
-        {
-            <p>No flashcards in this deck yet.</p>
-        }
-    <div id="result"></div>
+        </div>
+        <span id="cardProgress"> 0 / @Model.flashcards.Count</span>
     </div>
-    
+
+   
+
+    @if (Model.flashcards.Count > 0)
+    {
+        <div class="card-list">
+            @for (var i = 0; i < Model.flashcards.Count; i++)
+            {
+                var card = Model.flashcards[i];
+                var nextReviewDate = Model.nextReviewDates[i];
+
+                <button type="button"
+                        class="flashcard-content"
+                        hidden="@(i != 0)" 
+                        aria-label="Flashcard. Click to flip.">
+                    <span class="flashcard-front" data-id="@card.cardId">
+                        <span class="flip-hint">Click to flip</span>
+                        <span class="flashcard-question">@card.question and @nextReviewDate</span>
+                    </span>
+                    <span class="flashcard-back">
+                        <span class="flip-hint">Click to flip</span>
+                        <span class="flashcard-answer">@card.answer</span>
+                    </span>
+                </button>
+            }
+        </div>
+
+
+        <div class="rating-buttons">
+            <button type="button" class="nextCardButton" data-rating="Bad">↻ &nbsp; Hard</button>
+            <button type="button" class="nextCardButton" data-rating="Good">↻ &nbsp; Good</button>
+            <button type="button" class="nextCardButton" data-rating="Easy">✓ &nbsp; Easy</button>
+        </div>
+        <section id="completionPanel" class="completion-panel" hidden>
+            <div class="completion-check" aria-hidden="true">✓</div>
+            <h2>Deck Completed!</h2>
+            <p>Amazing work! You've reviewed all @Model.flashcards.Count cards.</p>
+            <div class="completion-actions">
+                <button type="button" id="studyAgainButton">↻ &nbsp; Study Again</button>
+                <a asp-page="/Library" asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value">▯ &nbsp; Back to Library</a>
+            </div>
+        </section>
+    }
+    else
+    {
+        <p class="empty-cards">No flashcards in this deck yet.</p>
+    }
+
+    <div id="result"></div>
+</div>
+
 
 <form method="POST" id="feedbackForm" asp-page-handler="CreateFeedback">
     <input asp-for="feedback.cardId" type="hidden" id="ratedCardId" />

@@ -20,6 +20,7 @@ namespace SmaFlaCa_PL.Pages
         public Feedback feedback { get; set; }
         [BindProperty]
         public CardReview cardReview { get; set; }
+        public int reviewedCardsCount = 0;
 
         public StudyCardModel(IDeckService deckService, IFeedbackService feedbackService, IFlashcardService flashcardService, ICardReviewService cardReviewService)
         {
@@ -69,13 +70,11 @@ namespace SmaFlaCa_PL.Pages
         }
         public IActionResult OnPostCreateFeedback()
         {
-            Console.WriteLine(cardReview.reviewId);
             feedbackService.CreateFeedback(feedback, cardReview.reviewId);
             return new JsonResult(new { success = true, message = "Feedback submitted successfully." });
         }
         public IActionResult OnPostUpdateNextReviewDate()
         {
-            Console.WriteLine(cardReview.reviewId);
             CardReview updatedReview = cardReviewService.GetCardReviewById(cardReview.reviewId);
             cardReviewService.UpdateNextReviewDate(updatedReview);
             return new JsonResult(new { success = true, message = "Feedback submitted successfully." });
