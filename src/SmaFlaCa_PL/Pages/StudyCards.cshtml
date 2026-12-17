@@ -29,6 +29,7 @@
                         hidden="@(i != 0)" 
                         aria-label="Flashcard. Click to flip.">
                     <span class="flashcard-front" data-id="@card.cardId">
+                        <span class="card-level"></span>
                         <span class="flip-hint">Click to flip</span>
                         <span class="flashcard-question">@card.question and @nextReviewDate</span>
                     </span>
@@ -58,7 +59,7 @@
         <section id="completionPanel" class="completion-panel" hidden>
             <div class="completion-check" aria-hidden="true">✓</div>
             <h2>Deck Completed!</h2>
-            <p>Amazing work! You've reviewed all @Model.flashcards.Count cards.</p>
+            <p class="congratulation-message">Amazing work! You've reviewed all @Model.flashcards.Count cards.</p>
             <div class="completion-actions">
                 <button type="button" id="studyAgainButton">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-repeat" viewBox="0 0 16 16">

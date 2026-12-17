@@ -73,7 +73,14 @@
     transform: rotateY(180deg);
 }
 
-
+.card-level {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    background-color: inherit;
+    height:20px;
+    width: 50px;
+}
 .flip-hint {
     position: absolute;
     top: 12px;
@@ -147,50 +154,56 @@
 }
 
 .completion-panel {
-    width: min(100%, 800px);
-    min-height: 190px;
+    position: relative;
     margin: 20px auto;
-    padding: 24px;
+    text-align: center;
+    display: block;
+    width: min(100%, 800px);
+    min-height: 400px;
+    padding: 22px;
     border: 1px solid #e1e9e7;
     border-radius: 13px;
     background: #fff;
     box-shadow: 0 4px 9px #152d271c;
-    text-align: center;
+    color: inherit;
 }
 
 .completion-check {
     display: grid;
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 12px;
+    width: 80px;
+    height: 80px;
+    margin: 5px auto 12px;
     place-items: center;
     border-radius: 50%;
     background: #43c2b2;
     color: #fff;
-    font-size: 2rem;
+    font-size: 3rem;
     font-weight: 700;
 }
 
 .completion-panel h2 {
-    margin: 8px 0;
-    font-size: 1.7rem;
+    margin: 5px 0;
+    font-size: 2.5rem;
 }
 
 .completion-panel p {
-    margin: 0;
+    margin-left: 0;
+    margin-right: 0;
     color: #647875;
+    margin-top: 20px;
+    font-size: 1.5rem;
 }
 
 .completion-actions {
     display: flex;
     justify-content: center;
     gap: 14px;
-    margin-top: 22px;
+    margin-top: 80px;
 }
 
     .completion-actions button,
     .completion-actions a {
-        min-width: 190px;
+        min-width: 250px;
         padding: 10px 16px;
         border: 0;
         border-radius: 999px;
@@ -198,6 +211,7 @@
         color: #33443f;
         cursor: pointer;
         font: inherit;
+        font-size: 1.3rem;
         text-decoration: none;
     }
 
