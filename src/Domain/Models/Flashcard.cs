@@ -28,9 +28,5 @@ namespace SmaFlaCa_Domain.Models
             this.cardImagePath = cardImagePath;
             this.cardDeckId = cardDeckId;
         }
-        public virtual int GetReviewInterval()
-        {
-            return 0;
-        }
     }
 }
