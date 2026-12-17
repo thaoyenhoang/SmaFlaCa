@@ -9,7 +9,7 @@
 
         <section class="deck-header">
             <div class="deck-image-wrap">
-                @if (!string.IsNullOrWhiteSpace(Model.deck.deckImagePath))
+            @if (Model.deck != null && !string.IsNullOrWhiteSpace(Model.deck.deckImagePath))
                 {
                     <img src="@Model.deck.deckImagePath" class="deck-image" alt="" />
                 }

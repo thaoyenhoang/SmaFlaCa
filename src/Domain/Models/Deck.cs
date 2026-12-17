@@ -11,33 +11,38 @@ namespace SmaFlaCa_Domain.Models
         public string deckTitle { get; set; }
         public string deckDescription { get; set; } 
         public string deckImagePath { get; set; } 
+        public bool isShared { get; set; }
+        public int deckUserId { get; set; }
         public Deck() { }
         
-       public static Deck WithDefaultDescription(int deckId, string deckTitle, string deckImagePath)
+       public static Deck WithDefaultDescription(int deckId, string deckTitle, string deckImagePath, int deckUserId)
         { 
-            return new Deck(deckId, deckTitle, "A cool description will go here", deckImagePath);
+            return new Deck(deckId, deckTitle, "A cool description will go here", deckImagePath,deckUserId);
         }
-        public Deck(int deckId, string deckTitle, string deckDescription)
+        public Deck(int deckId, string deckTitle, string deckDescription, int deckUserId)
         {
             this.deckId = deckId;
             this.deckTitle = deckTitle;
             this.deckDescription = deckDescription;
             this.deckImagePath = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSltdyesaETmIsYYdxPW3gcpIW0LCkUWaTdcCzKII5VMw&s=10";
+            this.deckUserId = deckUserId;
         }
       
-        public Deck(int deckID, string deckTitle)
+        public Deck(int deckID, string deckTitle, int deckUserId)
         {
             this.deckId = deckID;
             this.deckTitle = deckTitle;
             this.deckDescription = "A cool description will go here";
             this.deckImagePath = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSltdyesaETmIsYYdxPW3gcpIW0LCkUWaTdcCzKII5VMw&s=10";
+            this.deckUserId = deckUserId;
         }
-        public Deck(int deckId, string deckTitle, string deckDescription, string deckImagePath)
+        public Deck(int deckId, string deckTitle, string deckDescription, string deckImagePath, int deckUserId)
         {
             this.deckId = deckId;
             this.deckTitle = deckTitle;
             this.deckDescription = deckDescription;
             this.deckImagePath = deckImagePath;
+            this.deckUserId = deckUserId;
         }
     
     }

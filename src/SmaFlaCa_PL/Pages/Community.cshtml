@@ -3,3 +3,82 @@
 @{
     ViewData["Title"] = "Community";
 }
+@using System.Security.Claims
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 deck-grid"
+     id="decksContainer">
+    @for (int i=0; i<Model.decks.Count(); i++)
+    {
+        var deck = Model.decks[i];
+        var deckCreator = Model.deckCreators[i];
+
+        <div class="col deck-page-item">
+            <article class="card deck-card h-100">
+                <div class="deck-image-wrap">
+                    @if (!string.IsNullOrWhiteSpace(deck.deckImagePath))
+                    {
+                        <img src="@deck.deckImagePath" class="deck-image" alt="" />
+                    }
+                    else
+                    {
+                        <span class="deck-image-placeholder" aria-hidden="true">▤</span>
+                    }
+                </div>
+
+                <div class="card-body">
+                    <h2 class="deck-title">@deck.deckTitle</h2>
+                    <p class="deck-description">@deck.deckDescription</p>
+                    <p class="deck-description">Created by @deckCreator.userName</p>
+
+                    <a asp-page="/DeckDetails"
+                       asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
+                       asp-route-id="@deck.deckId"
+                       class="btn deck-details-button">
+                        See Details
+                    </a>
+                </div>
+            </article>
+        </div>
+    }
+    @* @foreach (var deck in Model.decks)
+    {
+        <div class="col deck-page-item">
+            <article class="card deck-card h-100">
+                <div class="deck-image-wrap">
+                    @if (!string.IsNullOrWhiteSpace(deck.deckImagePath))
+                    {
+                        <img src="@deck.deckImagePath" class="deck-image" alt="" />
+                    }
+                    else
+                    {
+                        <span class="deck-image-placeholder" aria-hidden="true">▤</span>
+                    }
+                </div>
+
+                <div class="card-body">
+                    <h2 class="deck-title">@deck.deckTitle</h2>
+                    <p class="deck-description">@deck.deckDescription</p>
+                    <p class="deck-description">Created by @User.FindFirst(ClaimTypes.Name)?.Value</p>
+
+                    <a asp-page="/DeckDetails"
+                       asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
+                       asp-route-id="@deck.deckId"
+                       class="btn deck-details-button">
+                        See Details
+                    </a>
+                </div>
+            </article>
+        </div>
+    } *@
+
+</div>
+
+<nav class="mt-4" aria-label="Deck pages">
+    <ul class="pagination justify-content-center" id="deckPagination"></ul>
+</nav>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/libraryStyle.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/libraryPage.js" asp-append-version="true"></script>
+}

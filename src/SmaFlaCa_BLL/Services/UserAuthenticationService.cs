@@ -51,5 +51,9 @@ namespace SmaFlaCa_BLL.Services
             User? user = authenticationRepository.GetUserByEmailOrUserName(userName);
             return user != null;
         }
+        public User GetUserByUserId(int userId)
+        {
+            return authenticationRepository.GetUserByUserId(userId);
+        }
     }
 }

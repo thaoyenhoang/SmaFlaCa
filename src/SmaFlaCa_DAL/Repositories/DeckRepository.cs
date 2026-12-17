@@ -31,27 +31,28 @@ namespace SmaFlaCa_DAL.Repositories
                             {
                                 int id = reader.GetInt32(0);
                                 string title = reader.GetString(1);
+                                int deckUserId = reader.GetInt32(4);
                                 if (reader.IsDBNull(2) && reader.IsDBNull(3))
                                 {
-                                    decks.Add(new Deck(id, title));
+                                    decks.Add(new Deck(id, title, deckUserId));
                                 }
                                 else if (reader.IsDBNull(2) && !reader.IsDBNull(3))
                                 {
                                     string? imagePath = reader.GetString(3);
-                                    var deckWithDefaultDescription = Deck.WithDefaultDescription(id, title, imagePath);
+                                    var deckWithDefaultDescription = Deck.WithDefaultDescription(id, title, imagePath, deckUserId);
                                     decks.Add(deckWithDefaultDescription);
                                 }
                                 else if (reader.IsDBNull(3) && !reader.IsDBNull(2))
                                 {
                                     string? description = reader.GetString(2);
       
-                                    decks.Add(new Deck(id, title, description));
+                                    decks.Add(new Deck(id, title, description, deckUserId));
                                 }
                                 else
                                 {
                                     string? description = reader.GetString(2);
                                     string? imagePath = reader.GetString(3);
-                                    decks.Add(new Deck(id, title, description, imagePath));
+                                    decks.Add(new Deck(id, title, description, imagePath, deckUserId));
                                 }
                             }
                               
@@ -72,9 +73,10 @@ namespace SmaFlaCa_DAL.Repositories
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("INSERT INTO DECK (deckTitle, deckDescription, deckImagePath, userID ) VALUES (@deckTitle, @deckDescription, @deckImagePath, @userID)", connection))
+                    using (var command = new SqlCommand("INSERT INTO DECK (deckTitle, deckDescription, deckImagePath, userID, isShared ) VALUES (@deckTitle, @deckDescription, @deckImagePath, @userID, @isShared)", connection))
                     {
                         command.Parameters.AddWithValue("@deckTitle", deck.deckTitle);
+                        command.Parameters.AddWithValue("@isShared", deck.isShared);
                         command.Parameters.AddWithValue("@userID", userID);
                         if (deck.deckDescription == null)
                         {
@@ -156,6 +158,58 @@ namespace SmaFlaCa_DAL.Repositories
                 {
                     Console.WriteLine(e.Message);
                 }
+            }
+        }
+        public List<Deck> GetDecksSharedByOthers(int userId)
+        {
+            List<Deck> decks = new List<Deck>();
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("SELECT * FROM DECK WHERE NOT UserID = @UserID AND IsShared = 1", connection))
+                    {
+                        command.Parameters.AddWithValue("@UserID", userId);
+                        using (var reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(0);
+                                string title = reader.GetString(1);
+                                int deckUserId = reader.GetInt32(4);
+                                if (reader.IsDBNull(2) && reader.IsDBNull(3))
+                                {
+                                    decks.Add(new Deck(id, title,deckUserId));
+                                }
+                                else if (reader.IsDBNull(2) && !reader.IsDBNull(3))
+                                {
+                                    string? imagePath = reader.GetString(3);
+                                    var deckWithDefaultDescription = Deck.WithDefaultDescription(id, title, imagePath, deckUserId);
+                                    decks.Add(deckWithDefaultDescription);
+                                }
+                                else if (reader.IsDBNull(3) && !reader.IsDBNull(2))
+                                {
+                                    string? description = reader.GetString(2);
+
+                                    decks.Add(new Deck(id, title, description, deckUserId));
+                                }
+                                else
+                                {
+                                    string? description = reader.GetString(2);
+                                    string? imagePath = reader.GetString(3);
+                                    decks.Add(new Deck(id, title, description, imagePath, deckUserId));
+                                }
+                            }
+
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+                return decks;
             }
         }
     }

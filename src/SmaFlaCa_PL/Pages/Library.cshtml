@@ -38,6 +38,10 @@
                             <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
                             <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
                         </div>
+                        <div class="mb-3">
+                            <input asp-for="deck.isShared" type="checkbox" id="checkLabel" class="check theme-success"/>
+                            <label for="checkLabel">Share it with others</label>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -70,6 +74,7 @@
                     <div class="card-body">
                         <h2 class="deck-title">@deck.deckTitle</h2>
                         <p class="deck-description">@deck.deckDescription</p>
+                        <p class="deck-description">Created by @User.FindFirst(ClaimTypes.Name)?.Value</p>
 
                         <a asp-page="/DeckDetails"
                            asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"

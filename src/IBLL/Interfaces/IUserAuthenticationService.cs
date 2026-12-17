@@ -13,6 +13,7 @@ namespace SmaFlaCa_IBLL.Interfaces
         void CreateUser(User user);
         bool IsUserEmailAlreadyExists(string email);
         bool IsUserNameAlreadyExists(string userName);
+        User GetUserByUserId(int userId);
 
 
     }

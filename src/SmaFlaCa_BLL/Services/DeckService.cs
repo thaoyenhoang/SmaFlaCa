@@ -30,5 +30,9 @@ namespace SmaFlaCa_BLL.Services
         {
             deckRepository.UpdateDeck(deck);
         }
+        public List<Deck>GetDecksSharedByOthers(int userId)
+        {
+            return deckRepository.GetDecksSharedByOthers(userId);
+        }
     }
 }

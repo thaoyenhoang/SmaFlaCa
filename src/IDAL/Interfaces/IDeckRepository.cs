@@ -11,5 +11,6 @@ namespace SmaFlaCa_IDAL.Interfaces
         void CreateDeck(Deck deck, int userID);
         void DeleteDeck(int deckId);
         void UpdateDeck(Deck deck);
+        List<Deck> GetDecksSharedByOthers(int userId);
     }
 }
