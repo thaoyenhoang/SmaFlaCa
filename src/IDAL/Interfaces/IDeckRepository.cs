@@ -8,7 +8,7 @@ namespace SmaFlaCa_IDAL.Interfaces
     public interface IDeckRepository
     {
         List<Deck> GetAllDecks(int userId);
-        void CreateDeck(Deck deck, int userID);
+        void CreateDeck(Deck deck);
         void DeleteDeck(int deckId);
         void UpdateDeck(Deck deck);
         List<Deck> GetDecksSharedByOthers(int userId);

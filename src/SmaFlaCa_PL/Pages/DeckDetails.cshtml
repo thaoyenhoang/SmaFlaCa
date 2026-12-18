@@ -5,7 +5,7 @@
 }
 @using System.Security.Claims
 <div class="deck-page">
-    <a asp-page="/Index" asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" class="back-link">← &nbsp; Back to Library</a>
+    <a asp-page="/Library" asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" class="back-link">← &nbsp; Back to Library</a>
 
         <section class="deck-header">
             <div class="deck-image-wrap">
@@ -76,6 +76,10 @@
                                     <input asp-for="updatedDeck.deckImagePath"type="text" class="form-control" id="updatedDeckImagePath" value="@Model.deck.deckImagePath" placeholder="Enter deck image URL">
                                     <input asp-for="updatedDeck.deckId" type="hidden" id="originalDeckId" value="@Model.deck.deckId" />
                                     <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
+                                </div>
+                                <div class="mb-3">
+                                    <input asp-for="updatedDeck.isShared"type="checkbox" id="checkLabel" class="check theme-success" checked />
+                                    <label for="checkLabel">Share it with others</label>
                                 </div>
                             </>
                         </div>

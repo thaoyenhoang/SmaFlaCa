@@ -66,7 +66,7 @@ namespace SmaFlaCa_DAL.Repositories
                 return decks;
             }
         }
-        public void CreateDeck(Deck deck, int userID)
+        public void CreateDeck(Deck deck)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -77,7 +77,7 @@ namespace SmaFlaCa_DAL.Repositories
                     {
                         command.Parameters.AddWithValue("@deckTitle", deck.deckTitle);
                         command.Parameters.AddWithValue("@isShared", deck.isShared);
-                        command.Parameters.AddWithValue("@userID", userID);
+                        command.Parameters.AddWithValue("@userID", deck.deckUserId);
                         if (deck.deckDescription == null)
                         {
                             command.Parameters.AddWithValue("@deckDescription", DBNull.Value);
@@ -131,10 +131,11 @@ namespace SmaFlaCa_DAL.Repositories
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("UPDATE DECK SET DeckTitle = @updatedDeckTitle, DeckDescription = @updatedDeckDescription, DeckImagePath = @updatedDeckImagePath WHERE DeckId = @deckId", connection))
+                    using (var command = new SqlCommand("UPDATE DECK SET DeckTitle = @updatedDeckTitle, DeckDescription = @updatedDeckDescription, DeckImagePath = @updatedDeckImagePath, IsShared=@IsShared WHERE DeckId = @deckId", connection))
                     {
                         command.Parameters.AddWithValue("@deckId", deck.deckId);
                         command.Parameters.AddWithValue("@updatedDeckTitle", deck.deckTitle);
+                        command.Parameters.AddWithValue("@IsShared", deck.isShared);
                         if (deck.deckDescription == null)
                         {
                             command.Parameters.AddWithValue("@updatedDeckDescription", DBNull.Value);

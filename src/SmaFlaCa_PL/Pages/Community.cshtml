@@ -30,45 +30,26 @@
                     <p class="deck-description">Created by @deckCreator.userName</p>
 
                     <a asp-page="/DeckDetails"
-                       asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
+                       asp-route-userId="@deckCreator.userId"
                        asp-route-id="@deck.deckId"
                        class="btn deck-details-button">
                         See Details
                     </a>
+                    <form method="POST">
+                        <input asp-for="sharedDeck.deckTitle" type="hidden" class="form-control" id="deckTitle" value="@deck.deckTitle" >
+                        <input asp-for="sharedDeck.deckDescription" type="hidden" class="form-control" id="deckTitle" value="@deck.deckDescription">
+                        <input asp-for="sharedDeck.deckImagePath" type="hidden" class="form-control" id="deckTitle" value="@deck.deckImagePath">
+                        <input asp-for="sharedDeck.deckUserId" type="hidden" class="form-control" id="deckTitle" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value">
+                        <input asp-for="sharedDeck.isShared" type="hidden" class="form-control" id="deckIsShared" value="false" />
+                        <button type ="submit" asp-page-handler="SaveSharedDeck" class="btn deck-details-button">
+                            Save to Library
+                        </button>
+                    </form>
+                  
                 </div>
             </article>
         </div>
     }
-    @* @foreach (var deck in Model.decks)
-    {
-        <div class="col deck-page-item">
-            <article class="card deck-card h-100">
-                <div class="deck-image-wrap">
-                    @if (!string.IsNullOrWhiteSpace(deck.deckImagePath))
-                    {
-                        <img src="@deck.deckImagePath" class="deck-image" alt="" />
-                    }
-                    else
-                    {
-                        <span class="deck-image-placeholder" aria-hidden="true">▤</span>
-                    }
-                </div>
-
-                <div class="card-body">
-                    <h2 class="deck-title">@deck.deckTitle</h2>
-                    <p class="deck-description">@deck.deckDescription</p>
-                    <p class="deck-description">Created by @User.FindFirst(ClaimTypes.Name)?.Value</p>
-
-                    <a asp-page="/DeckDetails"
-                       asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
-                       asp-route-id="@deck.deckId"
-                       class="btn deck-details-button">
-                        See Details
-                    </a>
-                </div>
-            </article>
-        </div>
-    } *@
 
 </div>
 

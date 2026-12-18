@@ -29,8 +29,8 @@ namespace SmaFlaCa_PL.Pages
         }
         public IActionResult OnPostCreate()
         {
-            deckService.CreateDeck(deck, userId);
-            return RedirectToPage("/Library", new { id = userId });
+            deckService.CreateDeck(deck);
+            return RedirectToPage("/Library", new { id = deck.deckUserId });
         }
         public async Task<IActionResult> OnPostSignOutAsync()
         {

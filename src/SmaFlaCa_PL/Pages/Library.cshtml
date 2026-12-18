@@ -36,7 +36,7 @@
                         <div class="mb-3">
                             <label for="deckImagePath" class="form-label">Deck Image</label>
                             <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
-                            <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
+                            <input asp-for="deck.deckUserId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
                         </div>
                         <div class="mb-3">
                             <input asp-for="deck.isShared" type="checkbox" id="checkLabel" class="check theme-success"/>
