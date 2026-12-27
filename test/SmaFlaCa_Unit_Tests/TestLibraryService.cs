@@ -22,12 +22,6 @@ namespace SmaFlaCa_Unit_Tests
         {
             //Arrange
             int authenticatedUserId = 1;
-            List<Library> mockLibrarySaves = new List<Library>
-            {
-                new Library(1, 1, DateTime.Today),
-                new Library (1, 2, DateTime.MinValue),
-                new Library (2,1, DateTime.MaxValue)
-            };
             List<Deck> mockDecks = new List<Deck>
             {
                 new Deck(1, "Deck 1", "Description 1", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB1kSudjPbsOnCfNKM6CcaVBE_hOn6ApAqXJhCdjpIUA&s=10", 1),
@@ -42,6 +36,35 @@ namespace SmaFlaCa_Unit_Tests
             //Assert
             Assert.Equal(mockDecks.Take(2).ToList(), result);
             libraryRepositoryMock.Verify(repo => repo.GetAllDecksInLibrary(authenticatedUserId), Times.Once);
+        }
+        [Fact]
+        public void GetAllDecksInLibrary_ReturnsEmptyList_WhenNoDecksExist()
+        {
+            // Arrange
+            int authenticatedUserId = 1;
+            libraryRepositoryMock.Setup(repo => repo.GetAllDecksInLibrary(authenticatedUserId)).Returns(new List<Deck>());
+
+            // Act
+            var decks = libraryService.GetAllDecksInLibrary(authenticatedUserId);
+
+            // Assert
+            Assert.Empty(decks);
+            libraryRepositoryMock.Verify(repo => repo.GetAllDecksInLibrary(authenticatedUserId), Times.Once);
+        }
+
+        [Fact]
+        public void SaveLibraryRecord_ValidRecord_CallsSaveLibraryRecordOnRepository()
+        {
+            //Arrange
+            Library mockLibraryRecord = new Library(1, 2, DateTime.Now);
+
+            libraryRepositoryMock.Setup(repo => repo.SaveLibraryRecord(mockLibraryRecord));
+
+            //Act
+            libraryService.SaveLibraryRecord(mockLibraryRecord);
+
+            //Assert
+            libraryRepositoryMock.Verify(repo => repo.SaveLibraryRecord(mockLibraryRecord), Times.Once);
         }
     }
 }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using SmaFlaCa_Domain.Models;
 using SmaFlaCa_IBLL.Interfaces;
+using System.Security.Claims;
 
 namespace SmaFlaCa_PL.Pages
 {
@@ -11,23 +12,30 @@ namespace SmaFlaCa_PL.Pages
     {
         private IDeckService deckService;
         private ILibraryService libraryService;
+        private IUserAuthenticationService userService;
 
         public List<Deck> decks { get; private set; }
+        public List<User> deckCreators { get; private set; } = new List<User>();
         [BindProperty]
         public Deck? deck { get; set; }
         [BindProperty]
         public int userId { get; set; }
 
-        public LibraryModel(IDeckService deckService, ILibraryService libraryService)
+        public LibraryModel(IDeckService deckService, ILibraryService libraryService, IUserAuthenticationService userService)
         {
             this.deckService = deckService;
             this.libraryService = libraryService;
+            this.userService = userService;
         }
 
         public void OnGet(int id)
         {
-
             decks = libraryService.GetAllDecksInLibrary(id);
+            foreach (var deck in decks)
+            {
+                User creator = userService.GetUserByUserId(deck.deckUserId);
+                deckCreators.Add(creator);
+            }
         }
         public IActionResult OnPostCreate()
         {

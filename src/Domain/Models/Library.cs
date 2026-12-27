@@ -9,6 +9,7 @@ namespace SmaFlaCa_Domain.Models
         public int userId { get; set; }
         public int deckId { get; set; }
         public DateTime savedAt { get; set; }
+        public Library() { }
         public Library(int userId, int deckId, DateTime savedAt)
         {
             this.userId = userId;

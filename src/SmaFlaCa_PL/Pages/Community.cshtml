@@ -36,11 +36,9 @@
                         See Details
                     </a>
                     <form method="POST">
-                        <input asp-for="sharedDeck.deckTitle" type="hidden" class="form-control" id="deckTitle" value="@deck.deckTitle" >
-                        <input asp-for="sharedDeck.deckDescription" type="hidden" class="form-control" id="deckTitle" value="@deck.deckDescription">
-                        <input asp-for="sharedDeck.deckImagePath" type="hidden" class="form-control" id="deckTitle" value="@deck.deckImagePath">
-                        <input asp-for="sharedDeck.deckUserId" type="hidden" class="form-control" id="deckTitle" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value">
-                        <input asp-for="sharedDeck.isShared" type="hidden" class="form-control" id="deckIsShared" value="false" />
+                        <input asp-for="libraryRecord.userId" type="hidden" class="form-control" id="libraryUserId" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />
+                        <input asp-for="libraryRecord.deckId" type="hidden" class="form-control" id="libraryDeckId" value="@deck.deckId" />
+                        <input asp-for="libraryRecord.savedAt" type="hidden" class="form-control" id="libraryTimeStamp" value="@DateTime.Now" />
                         <button type ="submit" asp-page-handler="SaveSharedDeck" class="btn deck-details-button">
                             Save to Library
                         </button>

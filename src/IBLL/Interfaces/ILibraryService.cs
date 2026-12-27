@@ -8,5 +8,6 @@ namespace SmaFlaCa_IBLL.Interfaces
     public interface ILibraryService
     {
         List<Deck> GetAllDecksInLibrary(int userId);
+        void SaveLibraryRecord(Library libraryRecord);
     }
 }

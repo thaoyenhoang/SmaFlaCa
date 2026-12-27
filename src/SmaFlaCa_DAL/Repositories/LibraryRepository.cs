@@ -67,6 +67,28 @@ namespace SmaFlaCa_DAL.Repositories
             }
 
         }
+
+        public void SaveLibraryRecord(Library libraryRecord)
+        {
+            using(var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("INSERT INTO Library (UserID, DeckID, SavedAt) VALUES (@UserID, @DeckID, @SavedAt)", connection))
+                    {
+                        command.Parameters.AddWithValue("@UserID", libraryRecord.userId);
+                        command.Parameters.AddWithValue("@DeckID", libraryRecord.deckId);
+                        command.Parameters.AddWithValue("@SavedAt", libraryRecord.savedAt);
+                        command.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+            }
+        }
                 
     }
 }

@@ -9,14 +9,18 @@ namespace SmaFlaCa_PL.Pages
     public class CommunityModel : PageModel
     {
         private IDeckService deckService;
+        private ILibraryService libraryService;
         private IUserAuthenticationService userService;
-        public CommunityModel(IDeckService deckService, IUserAuthenticationService userService )
+        public CommunityModel(IDeckService deckService, IUserAuthenticationService userService, ILibraryService libraryService )
         {
             this.deckService = deckService;
             this.userService = userService;
+            this.libraryService = libraryService;
         }
         public List<Deck> decks { get; set; }
         public List<User> deckCreators { get; private set; } = new List<User>();
+        [BindProperty]
+        public Library libraryRecord { get; set; }
         [BindProperty]
         public Deck sharedDeck { get; set; }
         public void OnGet(int id)
@@ -28,10 +32,10 @@ namespace SmaFlaCa_PL.Pages
                 deckCreators.Add(creator);
             }
         }
-        public IActionResult OnPostSaveSharedDeck(Deck sharedDeck)
+        public IActionResult OnPostSaveSharedDeck(Library libraryRecord)
         {
-            deckService.CreateDeck(sharedDeck);
-            return RedirectToPage("/Community", new { id = sharedDeck.deckUserId });
+            libraryService.SaveLibraryRecord(libraryRecord);
+            return RedirectToPage("/Community", new { id = libraryRecord.userId });
         }
     }
 }

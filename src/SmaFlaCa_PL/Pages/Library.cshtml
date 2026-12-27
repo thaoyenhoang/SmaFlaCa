@@ -53,11 +53,17 @@
         </div>
        
     </div>
-
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 deck-grid"
+@if (Model.decks.Count == 0)
+{
+    <p>No decks in your library yet</p>
+}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 deck-grid"
          id="decksContainer">
-        @foreach (var deck in Model.decks)
-        {
+    @for (int i = 0; i < Model.decks.Count(); i++)
+    {
+        var deck = Model.decks[i];
+        var deckCreator = Model.deckCreators[i];
+
             <div class="col deck-page-item">
                 <article class="card deck-card h-100">
                     <div class="deck-image-wrap">
@@ -74,7 +80,7 @@
                     <div class="card-body">
                         <h2 class="deck-title">@deck.deckTitle</h2>
                         <p class="deck-description">@deck.deckDescription</p>
-                        <p class="deck-description">Created by @User.FindFirst(ClaimTypes.Name)?.Value</p>
+                        <p class="deck-description">Created by @deckCreator.userName</p>
 
                         <a asp-page="/DeckDetails"
                            asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
