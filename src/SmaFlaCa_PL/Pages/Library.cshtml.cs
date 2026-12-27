@@ -10,6 +10,7 @@ namespace SmaFlaCa_PL.Pages
     public class LibraryModel : PageModel
     {
         private IDeckService deckService;
+        private ILibraryService libraryService;
 
         public List<Deck> decks { get; private set; }
         [BindProperty]
@@ -17,15 +18,16 @@ namespace SmaFlaCa_PL.Pages
         [BindProperty]
         public int userId { get; set; }
 
-        public LibraryModel(IDeckService deckService)
+        public LibraryModel(IDeckService deckService, ILibraryService libraryService)
         {
             this.deckService = deckService;
+            this.libraryService = libraryService;
         }
 
         public void OnGet(int id)
         {
-   
-           decks = deckService.GetAllDecks(id);
+
+            decks = libraryService.GetAllDecksInLibrary(id);
         }
         public IActionResult OnPostCreate()
         {
