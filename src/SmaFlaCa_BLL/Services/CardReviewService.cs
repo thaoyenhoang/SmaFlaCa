@@ -4,20 +4,21 @@ using System.Text;
 using SmaFlaCa_IDAL.Interfaces;
 using SmaFlaCa_Domain.Models;
 using SmaFlaCa_IBLL.Interfaces;
-using SmaFlaCa_Domain.CardLevels;
+using SmaFlaCa_BLL.CalculateIntervalStrategy;
 
 namespace SmaFlaCa_BLL.Services
 {
     public class CardReviewService : ICardReviewService
     {
         private ICardReviewRepository cardReviewRepository;
-        private IFlashcardRepository flashcardRepository;
         private IFeedbackRepository feedbackRepository;
-        public CardReviewService(ICardReviewRepository cardReviewRepository, IFlashcardRepository flashcardRepository, IFeedbackRepository feedbackRepository)
+        private SetCalculateIntervalStrategy calculateIntervalStrategy;
+        public CardReviewService(ICardReviewRepository cardReviewRepository, IFeedbackRepository feedbackRepository)
         {
             this.cardReviewRepository = cardReviewRepository;
-            this.flashcardRepository = flashcardRepository;
             this.feedbackRepository = feedbackRepository;
+            calculateIntervalStrategy = new SetCalculateIntervalStrategy(new RandomLevelStrategy());
+
         }   
         public int CreateCardReview(CardReview cardReview)
         {
@@ -31,23 +32,26 @@ namespace SmaFlaCa_BLL.Services
         public DateOnly GetNextReviewDate(CardReview review)
         {
             Feedback feedback = feedbackRepository.GetFeedbackByReviewId(review.reviewId);
-            Flashcard card = GetCardLevelClass(feedback.cardRating);
+            PickStrategy(feedback.cardRating);
             DateOnly currentReviewDate = review.currentReviewDate;
-            return currentReviewDate.AddDays(card.GetReviewInterval());
+            return currentReviewDate.AddDays(calculateIntervalStrategy.ApplyStrategy());
 
         }
-        public Flashcard GetCardLevelClass(string cardRating)
-        { 
+        public void PickStrategy(string cardRating)
+        {
             switch (cardRating)
             {
                 case "Bad":
-                    return new HardCard();
+                    calculateIntervalStrategy.SetStrategy(new HardCardStrategy());
+                    break;
                 case "Good":
-                    return new GoodCard();
+                    calculateIntervalStrategy.SetStrategy(new GoodCardStrategy());
+                    break;
                 case "Easy":
-                    return new EasyCard();
+                    calculateIntervalStrategy.SetStrategy(new EasyCardStrategy());
+                    break;
                 default:
-                    return null;
+                    break;
             }
         }
         public CardReview GetCardReviewById(int reviewId)

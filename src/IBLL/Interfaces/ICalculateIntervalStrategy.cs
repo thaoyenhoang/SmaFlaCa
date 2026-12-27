@@ -7,6 +7,6 @@ namespace SmaFlaCa_IBLL.Interfaces
 {
     public interface ICalculateIntervalStrategy
     {
-        int CalculateInterval(Feedback feedback);
+        int GetReviewInterval();
     }
 }
