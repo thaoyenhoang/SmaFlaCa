@@ -66,14 +66,14 @@ namespace SmaFlaCa_DAL.Repositories
                 return decks;
             }
         }
-        public void CreateDeck(Deck deck)
+        public int CreateDeck(Deck deck)
         {
             using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
-                    using (var command = new SqlCommand("INSERT INTO DECK (deckTitle, deckDescription, deckImagePath, userID, isShared ) VALUES (@deckTitle, @deckDescription, @deckImagePath, @userID, @isShared)", connection))
+                    using (var command = new SqlCommand("INSERT INTO DECK (deckTitle, deckDescription, deckImagePath, userID, isShared ) OUTPUT INSERTED.DeckID VALUES (@deckTitle, @deckDescription, @deckImagePath, @userID, @isShared)", connection))
                     {
                         command.Parameters.AddWithValue("@deckTitle", deck.deckTitle);
                         command.Parameters.AddWithValue("@isShared", deck.isShared);
@@ -94,13 +94,13 @@ namespace SmaFlaCa_DAL.Repositories
                         {
                             command.Parameters.AddWithValue("@deckImagePath", deck.deckImagePath);
                         }
-                        command.ExecuteNonQuery();
+                        return (int)command.ExecuteScalar();
                     }
                 }
                       
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    throw new Exception("An error occurred while creating the card review.", e);
                 }
             }
         }

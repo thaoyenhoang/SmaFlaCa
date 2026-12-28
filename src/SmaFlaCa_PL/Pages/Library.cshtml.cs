@@ -19,7 +19,7 @@ namespace SmaFlaCa_PL.Pages
         [BindProperty]
         public Deck? deck { get; set; }
         [BindProperty]
-        public int userId { get; set; }
+        public Library libraryRecord { get; set; }
 
         public LibraryModel(IDeckService deckService, ILibraryService libraryService, IUserAuthenticationService userService)
         {
@@ -39,7 +39,8 @@ namespace SmaFlaCa_PL.Pages
         }
         public IActionResult OnPostCreate()
         {
-            deckService.CreateDeck(deck);
+            libraryRecord.deckId = deckService.CreateDeck(deck);
+            libraryService.SaveLibraryRecord(libraryRecord);
             return RedirectToPage("/Library", new { id = deck.deckUserId });
         }
         public async Task<IActionResult> OnPostSignOutAsync()

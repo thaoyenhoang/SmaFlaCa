@@ -14,9 +14,9 @@ namespace SmaFlaCa_BLL.Services
         {
             this.deckRepository = deckRepository;
         }
-        public void CreateDeck(Deck deck)
+        public int CreateDeck(Deck deck)
         {
-            deckRepository.CreateDeck(deck);
+            return deckRepository.CreateDeck(deck);
         }
         public void DeleteDeck(int deckId)
         {
