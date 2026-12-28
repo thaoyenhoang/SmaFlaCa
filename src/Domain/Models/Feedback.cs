@@ -18,5 +18,6 @@ namespace SmaFlaCa_Domain.Models
             this.cardId = cardId;
             this.feedbackReviewId = feedbackReviewId;
         }
+      
     }
 }

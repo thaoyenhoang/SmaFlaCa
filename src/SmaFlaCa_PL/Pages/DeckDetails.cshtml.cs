@@ -9,31 +9,34 @@ namespace SmaFlaCa_PL.Pages
     {
         private IDeckService deckService;
         private IFlashcardService flashcardService;
+        private ILibraryService libraryService;
 
         public List<Deck> decks { get; private set; }
         public List<Flashcard> flashcards { get; private set; }
 
         [BindProperty]
-        public Deck updatedDeck { get; set; }
+        public Deck updatedDeck { get; set; } 
         [BindProperty]
         public Flashcard card { get; set; }
         [BindProperty]
         public int userId { get; set; }
       
 
-        public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService)
+        public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService, ILibraryService libraryService)
         {
             this.deckService = deckService;
             this.flashcardService = flashcardService;
+            this.libraryService = libraryService;
         }
         public Deck? deck { get; private set; }
         public void OnGet(int userId,int id)
         {
-            decks = deckService.GetAllDecks(userId);
+            decks = libraryService.GetAllDecksInLibrary(userId);
             
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
 
             flashcards = flashcardService.GetAllFlashcardsInDeck(id);
+
         }
         public IActionResult OnPostCreateFlashcard()
         {
@@ -43,7 +46,7 @@ namespace SmaFlaCa_PL.Pages
         public IActionResult OnPostDeleteDeck(int selectedDeckId)
         {
             deckService.DeleteDeck(selectedDeckId);
-            return RedirectToPage("/Index", new { id = userId});
+            return RedirectToPage("/Library", new { id = userId});
         }
         public IActionResult OnPostUpdateDeck()
         {

@@ -70,6 +70,40 @@ namespace SmaFlaCa_DAL.Repositories
                 }
             }
         }
+
+        public User GetUserByUserId(int userId)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (var command = new SqlCommand("SELECT TOP (1) UserId, UserName, Email, PasswordHash FROM dbo.[User] WHERE UserID = @UserID;", connection))
+                    {
+                        command.Parameters.AddWithValue("@UserID", userId);
+                        using (var reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                return new User
+                                {
+                                    userId = reader.GetInt32(0),
+                                    userName = reader.GetString(1),
+                                    email = reader.GetString(2),
+                                    passwordHash = reader.GetString(3)
+                                };
+                            }
+                        }
+                        return null;
+
+                    }
+                }
+                catch (Exception e)
+                {
+                    throw new Exception("An error occurred while retrieving the user.", e);
+                }
+            }
+        }
     }
 }
 

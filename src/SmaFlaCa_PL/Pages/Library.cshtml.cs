@@ -4,33 +4,44 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using SmaFlaCa_Domain.Models;
 using SmaFlaCa_IBLL.Interfaces;
+using System.Security.Claims;
 
 namespace SmaFlaCa_PL.Pages
 {
     public class LibraryModel : PageModel
     {
         private IDeckService deckService;
+        private ILibraryService libraryService;
+        private IUserAuthenticationService userService;
 
         public List<Deck> decks { get; private set; }
+        public List<User> deckCreators { get; private set; } = new List<User>();
         [BindProperty]
         public Deck? deck { get; set; }
         [BindProperty]
-        public int userId { get; set; }
+        public Library libraryRecord { get; set; }
 
-        public LibraryModel(IDeckService deckService)
+        public LibraryModel(IDeckService deckService, ILibraryService libraryService, IUserAuthenticationService userService)
         {
             this.deckService = deckService;
+            this.libraryService = libraryService;
+            this.userService = userService;
         }
 
         public void OnGet(int id)
         {
-   
-           decks = deckService.GetAllDecks(id);
+            decks = libraryService.GetAllDecksInLibrary(id);
+            foreach (var deck in decks)
+            {
+                User creator = userService.GetUserByUserId(deck.deckUserId);
+                deckCreators.Add(creator);
+            }
         }
         public IActionResult OnPostCreate()
         {
-            deckService.CreateDeck(deck, userId);
-            return RedirectToPage("/Library", new { id = userId });
+            libraryRecord.deckId = deckService.CreateDeck(deck);
+            libraryService.SaveLibraryRecord(libraryRecord);
+            return RedirectToPage("/Library", new { id = deck.deckUserId });
         }
         public async Task<IActionResult> OnPostSignOutAsync()
         {

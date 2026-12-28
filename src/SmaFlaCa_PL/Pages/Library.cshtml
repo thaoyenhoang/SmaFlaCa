@@ -36,7 +36,13 @@
                         <div class="mb-3">
                             <label for="deckImagePath" class="form-label">Deck Image</label>
                             <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
-                            <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
+                            <input asp-for="deck.deckUserId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
+                            <input asp-for="libraryRecord.userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />
+                            <input asp-for="libraryRecord.savedAt" type="hidden" value="@DateTime.Now" />
+                        </div>
+                        <div class="mb-3">
+                            <input asp-for="deck.isShared" type="checkbox" id="checkLabel" class="check theme-success"/>
+                            <label for="checkLabel">Share it with others</label>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -49,11 +55,17 @@
         </div>
        
     </div>
-
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 deck-grid"
+@if (Model.decks.Count == 0)
+{
+    <p>No decks in your library yet</p>
+}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 deck-grid"
          id="decksContainer">
-        @foreach (var deck in Model.decks)
-        {
+    @for (int i = 0; i < Model.decks.Count(); i++)
+    {
+        var deck = Model.decks[i];
+        var deckCreator = Model.deckCreators[i];
+
             <div class="col deck-page-item">
                 <article class="card deck-card h-100">
                     <div class="deck-image-wrap">
@@ -70,6 +82,7 @@
                     <div class="card-body">
                         <h2 class="deck-title">@deck.deckTitle</h2>
                         <p class="deck-description">@deck.deckDescription</p>
+                        <p class="deck-description">Created by @deckCreator.userName</p>
 
                         <a asp-page="/DeckDetails"
                            asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"

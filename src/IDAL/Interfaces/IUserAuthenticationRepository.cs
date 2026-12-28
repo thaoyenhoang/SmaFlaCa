@@ -10,5 +10,6 @@ namespace SmaFlaCa_IDAL.Interfaces
     {
        User GetUserByEmailOrUserName(string identifier);
        void CreateUser(User user);
+       User GetUserByUserId(int userId);
     }
 }

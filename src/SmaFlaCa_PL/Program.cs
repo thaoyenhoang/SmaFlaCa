@@ -41,6 +41,10 @@ try
     builder.Services.AddScoped<ICardReviewRepository>(
         _ => new CardReviewRepository(connectionString));
     builder.Services.AddScoped<ICardReviewService, CardReviewService>();
+
+    builder.Services.AddScoped<ILibraryRepository>(
+       _ => new LibraryRepository(connectionString));
+    builder.Services.AddScoped<ILibraryService, LibraryService>();
 }
 catch (Exception e)
 {

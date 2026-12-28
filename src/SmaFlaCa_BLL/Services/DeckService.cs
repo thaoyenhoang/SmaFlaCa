@@ -14,13 +14,9 @@ namespace SmaFlaCa_BLL.Services
         {
             this.deckRepository = deckRepository;
         }
-        public List<Deck> GetAllDecks(int userId)
+        public int CreateDeck(Deck deck)
         {
-            return deckRepository.GetAllDecks(userId);
-        }
-        public void CreateDeck(Deck deck, int userID)
-        {
-            deckRepository.CreateDeck(deck, userID);
+            return deckRepository.CreateDeck(deck);
         }
         public void DeleteDeck(int deckId)
         {
@@ -29,6 +25,10 @@ namespace SmaFlaCa_BLL.Services
         public void UpdateDeck(Deck deck)
         {
             deckRepository.UpdateDeck(deck);
+        }
+        public List<Deck>GetDecksSharedByOthers(int userId)
+        {
+            return deckRepository.GetDecksSharedByOthers(userId);
         }
     }
 }
