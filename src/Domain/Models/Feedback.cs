@@ -18,11 +18,6 @@ namespace SmaFlaCa_Domain.Models
             this.cardId = cardId;
             this.feedbackReviewId = feedbackReviewId;
         }
-        public Feedback(int feedbackId, string cardRating, int cardId)
-        {
-            this.feedbackId = feedbackId;
-            this.cardRating = cardRating;
-            this.cardId = cardId;
-        }
+      
     }
 }

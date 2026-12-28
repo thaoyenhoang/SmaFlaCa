@@ -38,7 +38,7 @@ namespace SmaFlaCa_Unit_Tests
             libraryRepositoryMock.Verify(repo => repo.GetAllDecksInLibrary(authenticatedUserId), Times.Once);
         }
         [Fact]
-        public void GetAllDecksInLibrary_ReturnsEmptyList_WhenNoDecksExist()
+        public void GetAllDecksInLibrary_NoDecksExist_ReturnsEmptyList()
         {
             // Arrange
             int authenticatedUserId = 1;
