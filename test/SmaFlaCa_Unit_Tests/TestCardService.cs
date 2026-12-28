@@ -22,19 +22,34 @@ namespace SmaFlaCa_Unit_Tests
         public void GetAllFlashcardsInDeck_ReturnsAllFlashcardsInDeck()
         {
             //Arrange
+            int deckId = 1;
             List<Flashcard> mockFlashcards = new List<Flashcard>
             {
                 new Flashcard(1, "Question 1", "Answer 1", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB1kSudjPbsOnCfNKM6CcaVBE_hOn6ApAqXJhCdjpIUA&s=10",1),
                 new Flashcard(2, "Question 2", "Answer 2", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW3hZoh8cZbdQLZ9Zuc5hyPuCLQLdqNBOoy8Htel7ctw&s=10",1),
             };
-            flashcardRepositoryMock.Setup(repo => repo.GetAllFlashcardsInDeck(1)).Returns(mockFlashcards);
+            flashcardRepositoryMock.Setup(repo => repo.GetAllFlashcardsInDeck(deckId)).Returns(mockFlashcards);
 
             //Act
-            var result = flashcardService.GetAllFlashcardsInDeck(1);
+            var result = flashcardService.GetAllFlashcardsInDeck(deckId);
 
             //Assert
             Assert.Equal(mockFlashcards, result);
-            flashcardRepositoryMock.Verify(repo => repo.GetAllFlashcardsInDeck(1), Times.Once);
+            flashcardRepositoryMock.Verify(repo => repo.GetAllFlashcardsInDeck(deckId), Times.Once);
+        }
+        [Fact]
+        public void GetAllFlashcardsInDeck_ReturnsEmptyList_WhenNoFlashcardsExist()
+        {
+            // Arrange
+            int deckId = 1;
+            flashcardRepositoryMock.Setup(repo => repo.GetAllFlashcardsInDeck(deckId)).Returns(new List<Flashcard>());
+
+            // Act
+            var result = flashcardService.GetAllFlashcardsInDeck(deckId);
+
+            // Assert
+            Assert.Empty(result);
+            flashcardRepositoryMock.Verify(repo => repo.GetAllFlashcardsInDeck(deckId), Times.Once);
         }
         [Fact]
         public void CreateFlashcard_ValidFlashcard_CallsCreateFlashcardOnRepository()

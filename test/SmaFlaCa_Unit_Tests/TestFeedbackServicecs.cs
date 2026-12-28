@@ -22,47 +22,51 @@
 //        public void GetFeedbackByCardId_ReturnsFeedback()
 //        {
 //            //Arrange
+//            int cardId = 1;
 //            List<Feedback> mockFeedback = new List<Feedback>
 //            {
-//                new Feedback(1, "Good",1),
-//                new Feedback(2, "Bad",2),
+//                new Feedback(1, "Good",1, 2),
+//                new Feedback(2, "Bad",2, 3),
 //            };
-//            feedbackRepositoryMock.Setup(repo => repo.GetFeedbackByCardId(1)).Returns(mockFeedback[0]);
+//            feedbackRepositoryMock.Setup(repo => repo.GetFeedbackByCardId(cardId)).Returns(mockFeedback[0]);
 
 //            //Act
-//            var result = feedbackService.GetFeedbackByCardId(1);
+//            var result = feedbackService.GetFeedbackByCardId(cardId);
 
 //            //Assert
 //            Assert.Equal(mockFeedback[0], result);
-//            feedbackRepositoryMock.Verify(repo => repo.GetFeedbackByCardId(1), Times.Once);
+//            feedbackRepositoryMock.Verify(repo => repo.GetFeedbackByCardId(cardId), Times.Once);
 //        }
 //        [Fact]
-//        public void CreateFeedback_ValidFeedback_CallsCreateFeedbackOnRepository()
+//        public void CreateFeedback_ValidFeedbackAndFeedbackNotExistYet_CallsCreateFeedbackOnRepository()
 //        {
 //            //Arrange
-//            Feedback mockFeedback = new Feedback(1, "Good",1);
+//            int cardReviewId = 1;
+//            Feedback mockFeedback = new Feedback(2, "Good", 1);
 
-//            feedbackRepositoryMock.Setup(repo => repo.CreateFeedback(mockFeedback));
+//            feedbackRepositoryMock.Setup(repo => repo.CreateFeedback(mockFeedback, cardReviewId));
 
 //            //Act
-//            feedbackService.CreateFeedback(mockFeedback );
+//            feedbackService.CreateFeedback(mockFeedback, cardReviewId);
 
 //            //Assert
-//            feedbackRepositoryMock.Verify(repo => repo.CreateFeedback(mockFeedback), Times.Once);
+//            feedbackRepositoryMock.Verify(repo => repo.CreateFeedback(mockFeedback, cardReviewId), Times.Once);
 //        }
- 
-//       [Fact]
-//        public void UpdateFeedback_ValidFeedbackIdAndUpdatedValues_CallsUpdateFeedbackOnRepository()
+
+//        [Fact]
+//        public void CreateFeedback_ValidFeedbackAndFeedbackAlreadyExists_CallsUpdateFeedbackOnRepository()
 //        {
 //            //Arrange
-//            Feedback mockFeedback = new Feedback(1, "Bad",2);
-//            feedbackRepositoryMock.Setup(repo => repo.UpdateFeedback(mockFeedback));
+//            var existingFeedback = new Feedback (1, "Good");
+//            var newFeedback = new Feedback(2, "Bad");
+//            feedbackRepositoryMock.Setup(repo => repo.GetFeedbackByCardId(2)).Returns(existingFeedback);
 
 //            //Act
-//            feedbackService.UpdateFeedback(mockFeedback);
+//            feedbackService.CreateFeedback(newFeedback, 2);
 
 //            //Assert
-//            feedbackRepositoryMock.Verify(repo => repo.UpdateFeedback(mockFeedback), Times.Once);
+//            Assert.Equal(2, existingFeedback.feedbackId);
+//            feedbackRepositoryMock.Verify(repo => repo.UpdateFeedback(mockFeedback, cardReviewId), Times.Once);
 //        }
 //    }
 //}

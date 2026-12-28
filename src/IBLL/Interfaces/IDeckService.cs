@@ -7,7 +7,6 @@ namespace SmaFlaCa_IBLL.Interfaces
 {
     public interface IDeckService
     {
-        List<Deck> GetAllDecks(int userId);
         void CreateDeck(Deck deck);
         void DeleteDeck(int deckId);
         void UpdateDeck(Deck deck);

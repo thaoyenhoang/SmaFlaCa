@@ -9,6 +9,7 @@ namespace SmaFlaCa_PL.Pages
     {
         private IDeckService deckService;
         private IFlashcardService flashcardService;
+        private ILibraryService libraryService;
 
         public List<Deck> decks { get; private set; }
         public List<Flashcard> flashcards { get; private set; }
@@ -21,15 +22,16 @@ namespace SmaFlaCa_PL.Pages
         public int userId { get; set; }
       
 
-        public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService)
+        public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService, ILibraryService libraryService)
         {
             this.deckService = deckService;
             this.flashcardService = flashcardService;
+            this.libraryService = libraryService;
         }
         public Deck? deck { get; private set; }
         public void OnGet(int userId,int id)
         {
-            decks = deckService.GetAllDecks(userId);
+            decks = libraryService.GetAllDecksInLibrary(userId);
             
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
 

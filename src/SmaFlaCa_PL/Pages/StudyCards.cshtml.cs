@@ -11,6 +11,7 @@ namespace SmaFlaCa_PL.Pages
         private IFeedbackService feedbackService;
         private IFlashcardService flashcardService;
         private ICardReviewService cardReviewService;
+        private ILibraryService libraryService;
 
         public List<Deck> decks { get; private set; }
         public List<Flashcard> flashcards { get; private set; }
@@ -21,18 +22,19 @@ namespace SmaFlaCa_PL.Pages
         [BindProperty]
         public CardReview cardReview { get; set; }
 
-        public StudyCardModel(IDeckService deckService, IFeedbackService feedbackService, IFlashcardService flashcardService, ICardReviewService cardReviewService)
+        public StudyCardModel(IDeckService deckService, IFeedbackService feedbackService, IFlashcardService flashcardService, ICardReviewService cardReviewService, ILibraryService libraryService)
         {
             this.deckService = deckService;
             this.feedbackService = feedbackService;
             this.flashcardService = flashcardService;
             this.cardReviewService = cardReviewService;
+            this.libraryService = libraryService;
         }
      
 
         public IActionResult OnGet(int userId,int id)
         {
-            decks = deckService.GetAllDecks(userId);
+            decks = libraryService.GetAllDecksInLibrary(userId);
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
             flashcards = flashcardService.GetAllFlashcardsInDeck(id);
 
