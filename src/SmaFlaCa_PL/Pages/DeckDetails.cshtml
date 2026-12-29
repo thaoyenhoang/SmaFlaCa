@@ -78,7 +78,7 @@
                                     <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
                                 </div>
                                 <div class="mb-3">
-                                    <input asp-for="updatedDeck.isShared"type="checkbox" id="checkLabel" class="check theme-success" checked />
+                                    <input asp-for="updatedDeck.isShared"type="checkbox" id="checkLabel" class="check theme-success"/>
                                     <label for="checkLabel">Share it with others</label>
                                 </div>
                             </>

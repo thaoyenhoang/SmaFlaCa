@@ -32,27 +32,28 @@ namespace SmaFlaCa_DAL.Repositories
                                 int id = reader.GetInt32(0);
                                 string title = reader.GetString(1);
                                 int deckUserId = reader.GetInt32(4);
+                                bool isShared = reader.GetBoolean(5);
                                 if (reader.IsDBNull(2) && reader.IsDBNull(3))
                                 {
-                                    decks.Add(new Deck(id, title, deckUserId));
+                                    decks.Add(new Deck(id, title, deckUserId, isShared));
                                 }
                                 else if (reader.IsDBNull(2) && !reader.IsDBNull(3))
                                 {
                                     string? imagePath = reader.GetString(3);
-                                    var deckWithDefaultDescription = Deck.WithDefaultDescription(id, title, imagePath, deckUserId);
+                                    var deckWithDefaultDescription = Deck.WithDefaultDescription(id, title, imagePath, deckUserId, isShared);
                                     decks.Add(deckWithDefaultDescription);
                                 }
                                 else if (reader.IsDBNull(3) && !reader.IsDBNull(2))
                                 {
                                     string? description = reader.GetString(2);
 
-                                    decks.Add(new Deck(id, title, description, deckUserId));
+                                    decks.Add(new Deck(id, title, description, deckUserId, isShared));
                                 }
                                 else
                                 {
                                     string? description = reader.GetString(2);
                                     string? imagePath = reader.GetString(3);
-                                    decks.Add(new Deck(id, title, description, imagePath, deckUserId));
+                                    decks.Add(new Deck(id, title, description, imagePath, deckUserId, isShared));
                                 }
                             }
 

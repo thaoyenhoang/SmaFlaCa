@@ -15,7 +15,7 @@ namespace SmaFlaCa_PL.Pages
         public List<Flashcard> flashcards { get; private set; }
 
         [BindProperty]
-        public Deck updatedDeck { get; set; } 
+        public Deck updatedDeck { get; set; } = new Deck();
         [BindProperty]
         public Flashcard card { get; set; }
         [BindProperty]
@@ -36,6 +36,9 @@ namespace SmaFlaCa_PL.Pages
             deck = decks.FirstOrDefault(deck => deck.deckId == id);
 
             flashcards = flashcardService.GetAllFlashcardsInDeck(id);
+
+            updatedDeck.isShared = deck.isShared;
+
 
         }
         public IActionResult OnPostCreateFlashcard()
