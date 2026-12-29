@@ -10,6 +10,15 @@ namespace SmaFlaCa_Domain.Models
         public string userName { get; set; }
         public string email { get; set; }
         public string passwordHash { get; set; }
+        public User() { }
+        public User(int userId, string userName, string email, string passwordHash)
+        {
+            this.userId = userId;
+            this.userName = userName;
+            this.email = email;
+            this.passwordHash = passwordHash;
+        }
+
 
     }
 }

@@ -38,6 +38,25 @@ namespace SmaFlaCa_Unit_Tests
             feedbackRepositoryMock.Verify(repo => repo.GetFeedbackByCardId(cardId), Times.Once);
         }
         [Fact]
+        public void GetFeedbackByCardId_FeedbackIsNotFound_ReturnsNull()
+        {
+            //Arrange
+            int cardId = 7;
+            List<Feedback> mockFeedback = new List<Feedback>
+            {
+                new Feedback(1, "Good",1, 2),
+                new Feedback(2, "Bad",2, 3),
+            };
+            feedbackRepositoryMock.Setup(repo => repo.GetFeedbackByCardId(cardId)).Returns((Feedback?) null);
+
+            //Act
+            var result = feedbackService.GetFeedbackByCardId(cardId);
+
+            //Assert
+            Assert.Null(result);
+            feedbackRepositoryMock.Verify(repo => repo.GetFeedbackByCardId(cardId), Times.Once);
+        }
+        [Fact]
         public void CreateFeedback_ValidFeedbackAndFeedbackNotExistYet_CallsCreateFeedbackOnRepository()
         {
             //Arrange
