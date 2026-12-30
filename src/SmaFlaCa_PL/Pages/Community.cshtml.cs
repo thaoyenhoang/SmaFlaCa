@@ -36,7 +36,11 @@ namespace SmaFlaCa_PL.Pages
         }
         public IActionResult OnPostSaveSharedDeck(Library libraryRecord)
         {
-            libraryService.SaveLibraryRecord(libraryRecord);
+            int recordSaved = libraryService.SaveLibraryRecord(libraryRecord);
+            if (recordSaved > 0)
+            {
+                confirmationMessage = "Deck successfully saved to your library!";
+            }
             return RedirectToPage("/Community", new { id = libraryRecord.userId });
         }
     }

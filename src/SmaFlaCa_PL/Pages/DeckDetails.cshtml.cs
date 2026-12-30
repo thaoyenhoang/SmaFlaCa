@@ -43,7 +43,7 @@ namespace SmaFlaCa_PL.Pages
         public IActionResult OnPostCreateFlashcard()
         {
             int flashcardCreated=flashcardService.CreateFlashcard(card);
-            if (flashcardCreated != 0)
+            if (flashcardCreated > 0)
             {
                 confirmationMessage = "Card created successfully!";
             }
@@ -52,7 +52,7 @@ namespace SmaFlaCa_PL.Pages
         public IActionResult OnPostDeleteDeck(int selectedDeckId)
         {
             int deckDeleted = deckService.DeleteDeck(selectedDeckId);
-            if (deckDeleted != 0)
+            if (deckDeleted > 0)
             {
                 confirmationMessage = "Deck deleted successfully!";
             }
@@ -61,7 +61,7 @@ namespace SmaFlaCa_PL.Pages
         public IActionResult OnPostUpdateDeck()
         {
             int deckUpdated=deckService.UpdateDeck(updatedDeck);
-            if (deckUpdated != 0)
+            if (deckUpdated > 0)
             {
                 confirmationMessage = "Deck updated successfully!";
             }
@@ -70,7 +70,7 @@ namespace SmaFlaCa_PL.Pages
         public IActionResult OnPostDeleteFlashcard(int selectedCardId, int selectedDeckId)
         {
             int flashcardDeleted=flashcardService.DeleteFlashcard(selectedCardId);
-            if (flashcardDeleted != 0)
+            if (flashcardDeleted > 0)
             {
                 confirmationMessage = "Card deleted successfully!";
             }
@@ -79,7 +79,7 @@ namespace SmaFlaCa_PL.Pages
         public IActionResult OnPostUpdateFlashcard()
         {
             int flashcardUpdated=flashcardService.UpdateFlashcard(card);
-            if (flashcardUpdated != 0)
+            if (flashcardUpdated > 0)
             {
                 confirmationMessage = "Card updated successfully!";
             }
