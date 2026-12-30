@@ -17,7 +17,7 @@
     <div class="modal fade" id="addDeckModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <form method="POST" class="addDeckForm">
+            <form method="POST" class="addDeckForm needs-validation" novalidate>
                     <div class="modal-header">
                         <h1 class="modal-title fs-5" id="staticBackdropLabel">Create your new deck</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -25,17 +25,19 @@
                     <div class="modal-body">
 
                         <div class="mb-3">
-                            <label for="deckTitle" class="form-label">Deck title <span class="input-asterisk">*</span>
-                            </label>
-                            <input asp-for="deck.deckTitle" class="form-control" id="deckTitle" placeholder="Enter deck title" required>
+                            <label for="deckTitle" class="form-label">Deck title<span class="input-asterisk">*</span></label>
+                            <input asp-for="deck.deckTitle" class="form-control" id="deckTitle" placeholder="Enter deck title (required)" required>
+                        <div class="invalid-feedback">
+                            Please enter a deck title.
+                        </div>
                         </div>
                         <div class="mb-3">
                             <label for="deckDescription" class="form-label">Deck Description</label>
-                            <input asp-for="deck.deckDescription" class="form-control" id="deckDescription" placeholder="Enter deck description" >
+                            <input asp-for="deck.deckDescription" class="form-control" id="deckDescription" placeholder="Enter deck description (optional)">
                         </div>
                         <div class="mb-3">
                             <label for="deckImagePath" class="form-label">Deck Image</label>
-                            <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
+                        <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL (optional)">
                             <input asp-for="deck.deckUserId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
                             <input asp-for="libraryRecord.userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />
                             <input asp-for="libraryRecord.savedAt" type="hidden" value="@DateTime.Now" />

@@ -61,11 +61,14 @@
                             <h1 class="modal-title fs-5" id="staticBackdropLabel">Edit this deck</h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <form method="post">
+                    <form method="post" class="needs-validation" novalidate>
                             <div class="modal-body">
                                 <div class="mb-3">
                                     <label for="updatedDeckTitle" class="form-label">Deck Title<div class="input-asterisk">*</div></label>
                                     <input asp-for="updatedDeck.deckTitle" type="text" class="form-control" id="updatedDeckTitle" value="@Model.deck.deckTitle" required>
+                                <div class="invalid-feedback">
+                                    Please enter a deck title.
+                                </div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="updatedDeckDescription" class="form-label">Deck Description</label>
@@ -124,23 +127,29 @@
         <div class="modal fade" id="addCardModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered add-card-modal">
                 <div class="modal-content">
-                    <form method="post">
+                <form method="post" class="needs-validation" novalidate>
                         <div class="modal-header">
                             <h1 class="modal-title fs-5" id="staticBackdropLabel">Create your new card</h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label for="cardQuestion" class="form-label">Question<div class="input-asterisk">*</div></label>
-                                <input asp-for="card.question" type="text" class="form-control" id="cardQuestion" placeholder="Enter question" required>
+                                <label for="cardQuestion" class="form-label">Question<span class="input-asterisk">*</span></label>
+                                <input asp-for="card.question" type="text" class="form-control" id="cardQuestion" placeholder="Enter question (required)" required>
+                            <div class="invalid-feedback">
+                                Please enter the card question.
+                            </div>
                             </div>
                             <div class="mb-3">
-                                <label for="cardAnswer" class="form-label">Answer</label>
-                                <input asp-for="card.answer" type="text" class="form-control" id="cardAnswer" placeholder="Enter answer">
+                                <label for="cardAnswer" class="form-label">Answer<span class="input-asterisk">*</span></label>
+                                <input asp-for="card.answer" type="text" class="form-control" id="cardAnswer" placeholder="Enter answer (required)" required>
+                            <div class="invalid-feedback">
+                                Please enter the card answer.
+                            </div>
                             </div>
                             <div class="mb-3">
                                 <label for="cardImagePath" class="form-label">Card Image</label>
-                                <input asp-for="card.cardImagePath"type="text" class="form-control" id="cardImagePath" placeholder="Enter card image URL" />
+                                <input asp-for="card.cardImagePath" type="text" class="form-control" id="cardImagePath" placeholder="Enter card image URL (optional)" />
                                 <input asp-for="card.cardDeckId" type="hidden" id="newCardDeckId" value="@Model.deck.deckId" />
                                 <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
                             </div>
@@ -189,19 +198,25 @@
                             <div class="modal fade editCardModal" id="editCardModal-@card.cardId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-centered">
                                     <div class="modal-content">
-                                        <form method="post">
+                                    <form method="post" class="needs-validation" novalidate>
                                             <div class="modal-header">
                                                 <h1 class="modal-title fs-5" id="staticBackdropLabel">Edit this card</h1>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <div class="mb-3">
-                                                    <label for="updatedCardQuestion" class="form-label">Card Question<div class="input-asterisk">*</div></label>
+                                                    <label for="updatedCardQuestion" class="form-label">Card Question<span class="input-asterisk">*</span></label>
                                                     <input asp-for="card.question" type="text" class="form-control" id="updatedCardQuestion" value="@card.question" required>
+                                                <div class="invalid-feedback">
+                                                    Please enter the card question.
+                                                </div>
                                                 </div>
                                                 <div class="mb-3">
-                                                    <label for="updatedCardAnswer" class="form-label">Card Answer</label>
-                                                    <input asp-for="card.answer" type="text" class="form-control" id="updatedCardAnswer" value="@card.answer">
+                                            <label for="updatedCardAnswer" class="form-label">Card Answer<span class="input-asterisk">*</span></label>
+                                                    <input asp-for="card.answer" type="text" class="form-control" id="updatedCardAnswer" value="@card.answer" required>
+                                                <div class="invalid-feedback">
+                                                    Please enter the card answer.
+                                                </div>
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="updatedCardImagePath" class="form-label">Card Image</label>
