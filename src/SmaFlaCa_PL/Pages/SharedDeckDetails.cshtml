@@ -1,0 +1,70 @@
+﻿@page
+@model SmaFlaCa_PL.Pages.SharedDeckDetailsModel
+@{
+    ViewData["Title"] = "Shared Deck Details";
+}
+@using System.Security.Claims
+<div class="deck-page">
+    <a asp-page="/Community" asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" class="back-link">← &nbsp; Back to Community</a>
+
+    <section class="deck-header">
+        <div class="deck-image-wrap">
+            @if (Model.deck != null && !string.IsNullOrWhiteSpace(Model.deck.deckImagePath))
+            {
+                <img src="@Model.deck.deckImagePath" class="deck-image" alt="" />
+            }
+            else
+            {
+                <span class="deck-image-placeholder" aria-hidden="true">▤</span>
+            }
+        </div>
+
+        <div class="deck-heading">
+            <h1>@Model.deck.deckTitle</h1>
+            <p>@Model.deck.deckDescription</p>
+        </div>
+
+        <div class="deck-stat">
+            <span>Cards in this deck</span>
+            <strong>@Model.flashcards.Count</strong>
+        </div>
+    </section>
+    
+
+<section class="cards-section">
+    <div class="card-heading">
+        <h2>All Cards (@Model.flashcards.Count)</h2>
+    </div>
+    <div class="card-list">
+        @for (var i = 0; i < Model.flashcards.Count; i++)
+        {
+            var card = Model.flashcards[i];
+
+            <article class="flashcard-row">
+                <span class="card-number">@(i + 1)</span>
+
+                @if (!string.IsNullOrWhiteSpace(card.cardImagePath))
+                {
+                    <img src="@card.cardImagePath"
+                         class="flashcard-image"
+                         alt=""
+                         loading="lazy" />
+                }
+
+                <div class="flashcard-content">
+                    <h3>@card.question</h3>
+                    <p>@card.answer</p>
+                </div>
+
+            </article>
+        }
+            </div>
+        </section>
+    </div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/detailsPageStyle.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/detailsPage.js" asp-append-version="true"></script>
+}
