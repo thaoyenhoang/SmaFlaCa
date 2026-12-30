@@ -6,7 +6,8 @@
 @using System.Security.Claims
     <div class="deck-page">
     <a asp-page="/DeckDetails" asp-route-userId="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" asp-route-id="@Model.deck.deckId" class="back-link">← &nbsp; Back to Deck</a>
-
+    @if (Model.flashcards.Count > 0)
+    {
            
             <div class="card-list">
                 @for (var i = 0; i < Model.flashcards.Count; i++)
@@ -27,9 +28,6 @@
                 }
             </div>
     
-
-        @if (Model.flashcards.Count > 0)
-        {
             <p id="cardProgress">
                 Card 1 of @Model.flashcards.Count
             </p>
@@ -43,11 +41,11 @@
             <button type="button" class="nextCardButton" data-rating="Easy">
                 Easy
             </button>
-        }
-        else
-        {
-            <p>No flashcards in this deck yet.</p>
-        }
+    }
+    else
+    {
+       <p>No flashcards in this deck yet.</p>
+    }
     <div id="result"></div>
     </div>
     
