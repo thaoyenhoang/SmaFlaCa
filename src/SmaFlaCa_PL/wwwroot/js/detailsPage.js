@@ -1,26 +1,20 @@
-﻿document.getElementById("deleteDeckButton").addEventListener("click", function () {
+﻿
 
-    if (confirm("Do you want to delete this deck permanently? All the flashcards inside this deck will also be deleted") == true) {
+document.getElementById("confirmDeleteDeck").addEventListener("click", function () {
+    const id = this.dataset.id;
+    document.getElementById("selectedDeckId").value = id;
+    document.getElementById("submitDeleteDeck").click()
+});
 
-        const id = this.dataset.id;
-
-        document.getElementById("selectedDeckId").value = id;
-        document.getElementById("submitDeleteDeck").click();
-
-    }
-
-})
-
-document.querySelectorAll(".deleteCardButton").forEach(button => {
+const deleteCardButtons = document.getElementsByClassName("confirmDeleteCard")
+for (const button of deleteCardButtons) {
     button.addEventListener("click", function () {
-        if (!confirm("Do you want to delete this card permanently?")) {
-            return;
-        }
-
-        document.getElementById("selectedCardId").value = this.dataset.id;
+        const id = this.dataset.id;
+        document.getElementById("selectedCardId").value = id;
         document.getElementById("submitDeleteCard").click();
     });
-});
+}
+
 
 
 // Example starter JavaScript for disabling form submissions if there are invalid fields

@@ -54,7 +54,7 @@ namespace SmaFlaCa_DAL.Repositories
                 return flashcards;
             }
         }
-        public void CreateFlashcard(Flashcard card)
+        public int CreateFlashcard(Flashcard card)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -74,16 +74,16 @@ namespace SmaFlaCa_DAL.Repositories
                             command.Parameters.AddWithValue("@CardImagePath", card.cardImagePath);
                         }
                         command.Parameters.AddWithValue("@DeckID", card.cardDeckId);
-                        command.ExecuteNonQuery();
+                        return command.ExecuteNonQuery();
                     }
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    throw new Exception("There was an error while creating the card", e);
                 }
             }
         }
-        public void DeleteFlashcard(int cardId)
+        public int DeleteFlashcard(int cardId)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -93,16 +93,16 @@ namespace SmaFlaCa_DAL.Repositories
                     using (var command = new SqlCommand("DELETE FROM Flashcards WHERE CardID = @CardID", connection))
                     {
                         command.Parameters.AddWithValue("@CardID", cardId);
-                        command.ExecuteNonQuery();
+                        return command.ExecuteNonQuery();
                     }
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    throw new Exception("There was an error while deleting the card", e);
                 }
             }
         }
-        public void UpdateFlashcard(Flashcard card)
+        public int UpdateFlashcard(Flashcard card)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -122,12 +122,12 @@ namespace SmaFlaCa_DAL.Repositories
                         {
                             command.Parameters.AddWithValue("@updatedCardImagePath", card.cardImagePath);
                         }
-                        command.ExecuteNonQuery();
+                        return command.ExecuteNonQuery();
                     }
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    throw new Exception("There was an error while updating the card", e);
                 }
             }
         }

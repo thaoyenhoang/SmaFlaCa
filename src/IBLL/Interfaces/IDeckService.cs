@@ -8,8 +8,8 @@ namespace SmaFlaCa_IBLL.Interfaces
     public interface IDeckService
     {
         int CreateDeck(Deck deck);
-        void DeleteDeck(int deckId);
-        void UpdateDeck(Deck deck);
+        int DeleteDeck(int deckId);
+        int UpdateDeck(Deck deck);
         List<Deck> GetDecksSharedByOthers(int userId);
     }
 }

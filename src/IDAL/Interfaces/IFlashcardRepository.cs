@@ -8,9 +8,9 @@ namespace SmaFlaCa_IDAL.Interfaces
     public interface IFlashcardRepository
     {
         List<Flashcard> GetAllFlashcardsInDeck(int deckID);
-        void CreateFlashcard(Flashcard card);
-        void DeleteFlashcard(int cardId);
-        void UpdateFlashcard(Flashcard card);
+        int CreateFlashcard(Flashcard card);
+        int DeleteFlashcard(int cardId);
+        int UpdateFlashcard(Flashcard card);
         Flashcard GetFlashcardById(int cardId);
     }
 }
