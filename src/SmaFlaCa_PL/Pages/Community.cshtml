@@ -4,6 +4,10 @@
     ViewData["Title"] = "Community";
 }
 @using System.Security.Claims
+<div class="library-heading">
+    <h1>Community</h1>
+</div>
+<p class="page-subtitle">See what others have created and learn from them.</p>
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 deck-grid"
      id="decksContainer">
     @for (int i=0; i<Model.decks.Count(); i++)
@@ -29,7 +33,7 @@
                     <p class="deck-description">@deck.deckDescription</p>
                     <p class="deck-description">Created by @deckCreator.userName</p>
 
-                    <a asp-page="/DeckDetails"
+                    <a asp-page="/SharedDeckDetails"
                        asp-route-userId="@deckCreator.userId"
                        asp-route-id="@deck.deckId"
                        class="btn deck-details-button">

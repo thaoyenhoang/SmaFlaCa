@@ -11,6 +11,8 @@ namespace SmaFlaCa_PL.Pages
         private IDeckService deckService;
         private ILibraryService libraryService;
         private IUserAuthenticationService userService;
+        [TempData]
+        public string confirmationMessage { get; set; }
         public CommunityModel(IDeckService deckService, IUserAuthenticationService userService, ILibraryService libraryService )
         {
             this.deckService = deckService;
