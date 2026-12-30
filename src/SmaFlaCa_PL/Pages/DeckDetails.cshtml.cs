@@ -20,6 +20,8 @@ namespace SmaFlaCa_PL.Pages
         public Flashcard card { get; set; }
         [BindProperty]
         public int userId { get; set; }
+        [TempData]
+        public string confirmationMessage { get; set; }
       
 
         public DeckDetailsModel(IDeckService deckService, IFlashcardService flashcardService, ILibraryService libraryService)
@@ -40,27 +42,47 @@ namespace SmaFlaCa_PL.Pages
         }
         public IActionResult OnPostCreateFlashcard()
         {
-            flashcardService.CreateFlashcard(card);
+            int flashcardCreated=flashcardService.CreateFlashcard(card);
+            if (flashcardCreated != 0)
+            {
+                confirmationMessage = "Card created successfully!";
+            }
             return RedirectToPage("/DeckDetails", new { userId=userId,id = card.cardDeckId });
         }
         public IActionResult OnPostDeleteDeck(int selectedDeckId)
         {
-            deckService.DeleteDeck(selectedDeckId);
+            int deckDeleted = deckService.DeleteDeck(selectedDeckId);
+            if (deckDeleted != 0)
+            {
+                confirmationMessage = "Deck deleted successfully!";
+            }
             return RedirectToPage("/Library", new { id = userId});
         }
         public IActionResult OnPostUpdateDeck()
         {
-            deckService.UpdateDeck(updatedDeck);
+            int deckUpdated=deckService.UpdateDeck(updatedDeck);
+            if (deckUpdated != 0)
+            {
+                confirmationMessage = "Deck updated successfully!";
+            }
             return RedirectToPage("/DeckDetails", new { userId = userId, id = updatedDeck.deckId });
         }
         public IActionResult OnPostDeleteFlashcard(int selectedCardId, int selectedDeckId)
         {
-            flashcardService.DeleteFlashcard(selectedCardId);
+            int flashcardDeleted=flashcardService.DeleteFlashcard(selectedCardId);
+            if (flashcardDeleted != 0)
+            {
+                confirmationMessage = "Card deleted successfully!";
+            }
             return RedirectToPage("/DeckDetails", new { userId = userId, id = selectedDeckId });
         }
         public IActionResult OnPostUpdateFlashcard()
         {
-            flashcardService.UpdateFlashcard(card);
+            int flashcardUpdated=flashcardService.UpdateFlashcard(card);
+            if (flashcardUpdated != 0)
+            {
+                confirmationMessage = "Card updated successfully!";
+            }
             return RedirectToPage("/DeckDetails", new { userId = userId, id = card.cardDeckId });
         }
     }

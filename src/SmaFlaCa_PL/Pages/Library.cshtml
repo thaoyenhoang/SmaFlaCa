@@ -17,7 +17,7 @@
     <div class="modal fade" id="addDeckModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <form method="POST" class="addDeckForm">
+            <form method="POST" class="addDeckForm needs-validation" novalidate>
                     <div class="modal-header">
                         <h1 class="modal-title fs-5" id="staticBackdropLabel">Create your new deck</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -25,17 +25,19 @@
                     <div class="modal-body">
 
                         <div class="mb-3">
-                            <label for="deckTitle" class="form-label">Deck title <span class="input-asterisk">*</span>
-                            </label>
-                            <input asp-for="deck.deckTitle" class="form-control" id="deckTitle" placeholder="Enter deck title" required>
+                            <label for="deckTitle" class="form-label">Deck title<span class="input-asterisk">*</span></label>
+                            <input asp-for="deck.deckTitle" class="form-control" id="deckTitle" placeholder="Enter deck title (required)" required>
+                        <div class="invalid-feedback">
+                            Please enter a deck title.
+                        </div>
                         </div>
                         <div class="mb-3">
                             <label for="deckDescription" class="form-label">Deck Description</label>
-                            <input asp-for="deck.deckDescription" class="form-control" id="deckDescription" placeholder="Enter deck description" >
+                            <input asp-for="deck.deckDescription" class="form-control" id="deckDescription" placeholder="Enter deck description (optional)">
                         </div>
                         <div class="mb-3">
                             <label for="deckImagePath" class="form-label">Deck Image</label>
-                            <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL" >
+                        <input asp-for="deck.deckImagePath" class="form-control" id="deckImagePath" placeholder="Enter deck image URL (optional)">
                             <input asp-for="deck.deckUserId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" /> 
                             <input asp-for="libraryRecord.userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />
                             <input asp-for="libraryRecord.savedAt" type="hidden" value="@DateTime.Now" />
@@ -101,9 +103,30 @@
         <ul class="pagination justify-content-center" id="deckPagination"></ul>
     </nav>
 
+
 <form method="post" asp-page-handler="SignOut">
     <button type="submit">Sign out</button>
 </form>
+
+@if (TempData.Peek("confirmationMessage") != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="confirmationToast" class="toast align-items-center custom-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+               @TempData["confirmationMessage"]
+            </div>
+            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const toastElement = document.getElementById("confirmationToast");
+            bootstrap.Toast.getOrCreateInstance(toastElement).show();
+        });
+    </script>
+}
 
 @section Styles {
     <link rel="stylesheet" href="~/css/libraryStyle.css" asp-append-version="true" />

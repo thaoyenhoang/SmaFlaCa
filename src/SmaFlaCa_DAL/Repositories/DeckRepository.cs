@@ -100,12 +100,12 @@ namespace SmaFlaCa_DAL.Repositories
                       
                 catch (Exception e)
                 {
-                    throw new Exception("An error occurred while creating the card review.", e);
+                    throw new Exception("An error occurred while creating the deck.", e);
                 }
             }
         }
 
-        public void DeleteDeck(int deckId)
+        public int DeleteDeck(int deckId)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -115,16 +115,16 @@ namespace SmaFlaCa_DAL.Repositories
                     using (var command = new SqlCommand("DELETE FROM DECK WHERE deckId = @deckId", connection))
                     {
                         command.Parameters.AddWithValue("@deckId", deckId);
-                        command.ExecuteNonQuery();
+                        return command.ExecuteNonQuery();
                     } 
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    throw new Exception("An error occurred while deleting the deck.", e);
                 }
             }
         }
-        public void UpdateDeck(Deck deck)
+        public int UpdateDeck(Deck deck)
         {
             using (var connection = new SqlConnection(connectionString))
             {
@@ -152,12 +152,12 @@ namespace SmaFlaCa_DAL.Repositories
                         {
                             command.Parameters.AddWithValue("@updatedDeckImagePath", deck.deckImagePath);
                         }
-                        command.ExecuteNonQuery();
+                        return command.ExecuteNonQuery();
                     }
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    throw new Exception("An error occurred while updating the deck.", e);
                 }
             }
         }

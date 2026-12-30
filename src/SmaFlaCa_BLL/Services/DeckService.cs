@@ -18,13 +18,13 @@ namespace SmaFlaCa_BLL.Services
         {
             return deckRepository.CreateDeck(deck);
         }
-        public void DeleteDeck(int deckId)
+        public int DeleteDeck(int deckId)
         {
-            deckRepository.DeleteDeck(deckId);
+            return deckRepository.DeleteDeck(deckId);
         }
-        public void UpdateDeck(Deck deck)
+        public int UpdateDeck(Deck deck)
         {
-            deckRepository.UpdateDeck(deck);
+            return deckRepository.UpdateDeck(deck);
         }
         public List<Deck>GetDecksSharedByOthers(int userId)
         {

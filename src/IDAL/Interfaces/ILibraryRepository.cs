@@ -8,6 +8,6 @@ namespace SmaFlaCa_IDAL.Interfaces
     public interface ILibraryRepository
     {
         List<Deck> GetAllDecksInLibrary(int userId);
-        void SaveLibraryRecord(Library libraryRecord);
+        int SaveLibraryRecord(Library libraryRecord);
     }
 }

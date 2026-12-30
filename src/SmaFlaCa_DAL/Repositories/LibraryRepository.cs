@@ -68,7 +68,7 @@ namespace SmaFlaCa_DAL.Repositories
 
         }
 
-        public void SaveLibraryRecord(Library libraryRecord)
+        public int SaveLibraryRecord(Library libraryRecord)
         {
             using(var connection = new SqlConnection(connectionString))
             {
@@ -80,12 +80,12 @@ namespace SmaFlaCa_DAL.Repositories
                         command.Parameters.AddWithValue("@UserID", libraryRecord.userId);
                         command.Parameters.AddWithValue("@DeckID", libraryRecord.deckId);
                         command.Parameters.AddWithValue("@SavedAt", libraryRecord.savedAt);
-                        command.ExecuteNonQuery();
+                        return command.ExecuteNonQuery();
                     }
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    throw new Exception("There was an error while saving the deck to library", e);
                 }
             }
         }

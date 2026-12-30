@@ -18,9 +18,9 @@ namespace SmaFlaCa_BLL.Services
         {
             return libraryRepository.GetAllDecksInLibrary(userId);
         }
-        public void SaveLibraryRecord(Library libraryRecord)
+        public int SaveLibraryRecord(Library libraryRecord)
         {
-            libraryRepository.SaveLibraryRecord(libraryRecord);
+            return libraryRepository.SaveLibraryRecord(libraryRecord);
         }
     }
 }

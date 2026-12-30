@@ -286,12 +286,12 @@
 }
 
 /* Centered modal panel */
-#addCardModal .modal-dialog, #editDeckModal .modal-dialog, .editCardModal .modal-dialog {
+#addCardModal .modal-dialog, #editDeckModal .modal-dialog, .editCardModal .modal-dialog, #deleteDeckModal .modal-dialog, .deleteCardModal .modal-dialog {
     max-width: 500px;
     margin: 1rem auto;
 }
 
-#addCardModal .modal-content, #editDeckModal .modal-content, .editCardModal .modal-content {
+#addCardModal .modal-content, #editDeckModal .modal-content, .editCardModal .modal-content, #deleteDeckModal .modal-content, .deleteCardModal .modal-content {
     overflow: hidden;
     border: 0;
     border-radius: 12px;
@@ -299,19 +299,19 @@
     box-shadow: 0 12px 36px rgb(20 35 33 / 18%);
 }
 
-#addCardModal .modal-header, #editDeckModal .modal-header, .editCardModal .modal-header {
+#addCardModal .modal-header, #editDeckModal .modal-header, .editCardModal .modal-header, #deleteDeckModal .modal-header, .deleteCardModal .modal-header {
     align-items: flex-start;
     padding: 16px 18px 8px;
     border: 0;
 }
 
-#addCardModal .modal-title, #editDeckModal .modal-title, .editCardModal .modal-title {
+#addCardModal .modal-title, #editDeckModal .modal-title, .editCardModal .modal-title, #deleteDeckModal .modal-title, .deleteCardModal .modal-title {
     color: #171b28;
     font-size: 1.5rem !important;
     font-weight: 700;
 }
 
-#addCardModal .btn-close, #editDeckModal .btn-close, .editCardModal .btn-close {
+#addCardModal .btn-close, #editDeckModal .btn-close, .editCardModal .btn-close, #deleteDeckModal .btn-close, .deleteCardModal .btn-close {
     padding: 8px;
     font-size: 1rem;
 }
@@ -356,31 +356,31 @@
         box-shadow: 0 0 0 3px rgb(52 126 117 / 12%);
     }
 
-#addCardModal .modal-footer, #editDeckModal .modal-footer, .editCardModal .modal-footer {
+#addCardModal .modal-footer, #editDeckModal .modal-footer, .editCardModal .modal-footer, #deleteDeckModal .modal-footer, .deleteCardModal .modal-footer {
     gap: 7px;
     padding: 8px 18px 14px;
     border: 0;
 }
 
-    #addCardModal .modal-footer .btn, #editDeckModal .modal-footer .btn, .editCardModal .modal-footer .btn {
+    #addCardModal .modal-footer .btn, #editDeckModal .modal-footer .btn, .editCardModal .modal-footer .btn, #deleteDeckModal .modal-footer .btn, .deleteCardModal .modal-footer .btn {
         padding: 5px 10px;
         border-radius: 5px;
         font-size: 1rem;
     }
 
-    #addCardModal .modal-footer .btn-secondary, #editDeckModal .modal-footer .btn-secondary, .editCardModal .modal-footer .btn-secondary {
+    #addCardModal .modal-footer .btn-secondary, #editDeckModal .modal-footer .btn-secondary, .editCardModal .modal-footer .btn-secondary, #deleteDeckModal .modal-footer .btn-secondary, .deleteCardModal .modal-footer .btn-secondary {
         border: 1px solid #cbd5d2;
         background: #fff;
         color: #36423f;
     }
 
-    #addCardModal .modal-footer .btn-primary, #editDeckModal .modal-footer .btn-primary, .editCardModal .modal-footer .btn-primary {
+    #addCardModal .modal-footer .btn-primary, #editDeckModal .modal-footer .btn-primary, .editCardModal .modal-footer .btn-primary, #deleteDeckModal .modal-footer .btn-primary, .deleteCardModal .modal-footer .btn-primary {
         border-color: #347e75;
         background: #347e75;
         color: #fff;
     }
 
-        #addCardModal .modal-footer .btn-primary:hover, #editDeckModal .modal-footer .btn-primary:hover, .editCardModal .modal-footer .btn-primary:hover {
+        #addCardModal .modal-footer .btn-primary:hover, #editDeckModal .modal-footer .btn-primary:hover, .editCardModal .modal-footer .btn-primary:hover, #deleteDeckModal .modal-footer .btn-primary:hover, .deleteCardModal .modal-footer .btn-primary:hover {
             border-color: #286d65;
             background: #286d65;
         }
@@ -389,4 +389,9 @@
     #addCardModal .modal-dialog, #editDeckModal .modal-dialog, .editCardModal .modal-dialog {
         margin: 12px;
     }
+}
+
+.custom-toast {
+    --bs-toast-bg: #f0f8f6;
+    --bs-toast-color: #171b28;
 }

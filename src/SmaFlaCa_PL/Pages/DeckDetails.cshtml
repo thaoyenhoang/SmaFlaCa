@@ -44,7 +44,7 @@
             <span>Start Studying</span>
         </a>
 
-
+        @* Edit deck*@
             <button type="button"
                     class="deck-button"
                     data-bs-toggle="modal"
@@ -61,11 +61,14 @@
                             <h1 class="modal-title fs-5" id="staticBackdropLabel">Edit this deck</h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <form method="post">
+                    <form method="post" class="needs-validation" novalidate>
                             <div class="modal-body">
                                 <div class="mb-3">
                                     <label for="updatedDeckTitle" class="form-label">Deck Title<div class="input-asterisk">*</div></label>
                                     <input asp-for="updatedDeck.deckTitle" type="text" class="form-control" id="updatedDeckTitle" value="@Model.deck.deckTitle" required>
+                                <div class="invalid-feedback">
+                                    Please enter a deck title.
+                                </div>
                                 </div>
                                 <div class="mb-3">
                                     <label for="updatedDeckDescription" class="form-label">Deck Description</label>
@@ -92,28 +95,54 @@
             </div>
         </div>
 
-            <button type="button"
-                    class="deck-button"
-                    data-bs-toggle="modal">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-broadcast-pin" viewBox="0 0 16 16">
-                    <path d="M3.05 3.05a7 7 0 0 0 0 9.9.5.5 0 0 1-.707.707 8 8 0 0 1 0-11.314.5.5 0 0 1 .707.707m2.122 2.122a4 4 0 0 0 0 5.656.5.5 0 1 1-.708.708 5 5 0 0 1 0-7.072.5.5 0 0 1 .708.708m5.656-.708a.5.5 0 0 1 .708 0 5 5 0 0 1 0 7.072.5.5 0 1 1-.708-.708 4 4 0 0 0 0-5.656.5.5 0 0 1 0-.708m2.122-2.12a.5.5 0 0 1 .707 0 8 8 0 0 1 0 11.313.5.5 0 0 1-.707-.707 7 7 0 0 0 0-9.9.5.5 0 0 1 0-.707zM6 8a2 2 0 1 1 2.5 1.937V15.5a.5.5 0 0 1-1 0V9.937A2 2 0 0 1 6 8" />
-                </svg> Share deck
-            </button>
-
+        @* Delete deck*@
             <button type="button"
                     class="deck-button"
                     id="deleteDeckButton"
-                    data-id="@Model.deck.deckId">
+                    data-bs-toggle="modal"
+                    data-bs-target="#deleteDeckModal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
                     <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
                     <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
                 </svg> Delete deck
             </button>
+    <div class="modal fade" id="deleteDeckModal" tabindex="-1"
+         aria-labelledby="deleteDeckModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="deleteDeckModalLabel">
+                        Delete deck?
+                    </h1>
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    Do you want to permanently delete this deck? All flashcards
+                    inside it will also be deleted.
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary"
+                            id="confirmDeleteDeck" data-id="@Model.deck.deckId">
+                        Delete deck
+                    </button>
+                </div>
+            </div>
         </div>
+    </div>
+
+</div>
 
         <section class="cards-section">
             <div class="card-heading">
                 <h2>All Cards (@Model.flashcards.Count)</h2>
+        @* Add Card*@
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCardModal">
                     <svg xmlns="www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
                         <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
@@ -124,23 +153,29 @@
         <div class="modal fade" id="addCardModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered add-card-modal">
                 <div class="modal-content">
-                    <form method="post">
+                <form method="post" class="needs-validation" novalidate>
                         <div class="modal-header">
                             <h1 class="modal-title fs-5" id="staticBackdropLabel">Create your new card</h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label for="cardQuestion" class="form-label">Question<div class="input-asterisk">*</div></label>
-                                <input asp-for="card.question" type="text" class="form-control" id="cardQuestion" placeholder="Enter question" required>
+                                <label for="cardQuestion" class="form-label">Question<span class="input-asterisk">*</span></label>
+                                <input asp-for="card.question" type="text" class="form-control" id="cardQuestion" placeholder="Enter question (required)" required>
+                            <div class="invalid-feedback">
+                                Please enter the card question.
+                            </div>
                             </div>
                             <div class="mb-3">
-                                <label for="cardAnswer" class="form-label">Answer</label>
-                                <input asp-for="card.answer" type="text" class="form-control" id="cardAnswer" placeholder="Enter answer">
+                                <label for="cardAnswer" class="form-label">Answer<span class="input-asterisk">*</span></label>
+                                <input asp-for="card.answer" type="text" class="form-control" id="cardAnswer" placeholder="Enter answer (required)" required>
+                            <div class="invalid-feedback">
+                                Please enter the card answer.
+                            </div>
                             </div>
                             <div class="mb-3">
                                 <label for="cardImagePath" class="form-label">Card Image</label>
-                                <input asp-for="card.cardImagePath"type="text" class="form-control" id="cardImagePath" placeholder="Enter card image URL" />
+                                <input asp-for="card.cardImagePath" type="text" class="form-control" id="cardImagePath" placeholder="Enter card image URL (optional)" />
                                 <input asp-for="card.cardDeckId" type="hidden" id="newCardDeckId" value="@Model.deck.deckId" />
                                 <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />  
                             </div>
@@ -176,6 +211,7 @@
                         </div>
 
                         <div class="flashcard-actions">
+                    @* Edit Card*@
                             <button type="button"
                                     class="icon-button"
                                     aria-label="Edit card"
@@ -189,19 +225,25 @@
                             <div class="modal fade editCardModal" id="editCardModal-@card.cardId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-centered">
                                     <div class="modal-content">
-                                        <form method="post">
+                                    <form method="post" class="needs-validation" novalidate>
                                             <div class="modal-header">
                                                 <h1 class="modal-title fs-5" id="staticBackdropLabel">Edit this card</h1>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
                                                 <div class="mb-3">
-                                                    <label for="updatedCardQuestion" class="form-label">Card Question<div class="input-asterisk">*</div></label>
+                                                    <label for="updatedCardQuestion" class="form-label">Card Question<span class="input-asterisk">*</span></label>
                                                     <input asp-for="card.question" type="text" class="form-control" id="updatedCardQuestion" value="@card.question" required>
+                                                <div class="invalid-feedback">
+                                                    Please enter the card question.
+                                                </div>
                                                 </div>
                                                 <div class="mb-3">
-                                                    <label for="updatedCardAnswer" class="form-label">Card Answer</label>
-                                                    <input asp-for="card.answer" type="text" class="form-control" id="updatedCardAnswer" value="@card.answer">
+                                            <label for="updatedCardAnswer" class="form-label">Card Answer<span class="input-asterisk">*</span></label>
+                                                    <input asp-for="card.answer" type="text" class="form-control" id="updatedCardAnswer" value="@card.answer" required>
+                                                <div class="invalid-feedback">
+                                                    Please enter the card answer.
+                                                </div>
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="updatedCardImagePath" class="form-label">Card Image</label>
@@ -219,24 +261,74 @@
                                     </div>
                                 </div>
                             </div>
-
+                    @* Delete Card*@
                             <button type="button"
-                                    class="icon-button delete-icon deleteCardButton"
+                                    class="icon-button"
                                     aria-label="Delete card"
-                                    data-id="@card.cardId"
-                                    id="deleteCardButton-@card.cardId">
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteCardModal-@card.cardId">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="red" class="bi bi-trash" viewBox="0 0 16 16">
                                     <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
                                     <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
                                 </svg>
                             </button>
+                    <div class="modal fade deleteCardModal" id="deleteCardModal-@card.cardId" tabindex="-1"
+         aria-labelledby="deleteCardModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="deleteCardModalLabel">
+                        Delete card?
+                    </h1>
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    Do you want to permanently delete this card? 
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                        <button type="button" class="btn btn-primary confirmDeleteCard"
+                        id="confirmDeleteCard-@card.cardId" data-id="@card.cardId">
+                        Delete card
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
                         </div>
                     </article>
                 }
             </div>
         </section>
     </div>
-   
+ 
+@if (TempData.Peek("confirmationMessage") != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="confirmationToast" class="toast align-items-center custom-toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    @TempData["confirmationMessage"]
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const toastElement = document.getElementById("confirmationToast");
+            bootstrap.Toast.getOrCreateInstance(toastElement).show();
+        });
+    </script>
+}
 <form method="POST">
     <input type="hidden" id="selectedDeckId" name="selectedDeckId" />
     <input asp-for="userId" type="hidden" value="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value" />

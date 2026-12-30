@@ -17,19 +17,19 @@ namespace SmaFlaCa_BLL.Services
         }
         public List<Flashcard> GetAllFlashcardsInDeck(int deckID)
         {
-            return this.flashcardRepository.GetAllFlashcardsInDeck(deckID);
+            return flashcardRepository.GetAllFlashcardsInDeck(deckID);
         }
-        public void CreateFlashcard(Flashcard card)
+        public int CreateFlashcard(Flashcard card)
         {
-            flashcardRepository.CreateFlashcard(card);
+            return flashcardRepository.CreateFlashcard(card);
         }
-        public void DeleteFlashcard(int cardId)
+        public int DeleteFlashcard(int cardId)
         {
-            flashcardRepository.DeleteFlashcard(cardId);
+            return flashcardRepository.DeleteFlashcard(cardId);
         }
-        public void UpdateFlashcard(Flashcard card)
+        public int UpdateFlashcard(Flashcard card)
         {
-            flashcardRepository.UpdateFlashcard(card);
+            return flashcardRepository.UpdateFlashcard(card);
         }
         public Flashcard GetFlashcardById(int cardId)
         {

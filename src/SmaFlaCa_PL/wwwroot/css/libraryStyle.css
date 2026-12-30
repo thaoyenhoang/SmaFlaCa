@@ -318,3 +318,9 @@
         margin: 12px;
     }
 }
+
+
+.custom-toast {
+    --bs-toast-bg: #f0f8f6;
+    --bs-toast-color: #171b28;
+}
