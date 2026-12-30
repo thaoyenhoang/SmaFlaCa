@@ -20,7 +20,8 @@ namespace SmaFlaCa_PL.Pages
         public Deck? deck { get; set; }
         [BindProperty]
         public Library libraryRecord { get; set; }
-
+        [TempData]
+        public string confirmationMessage { get; set; }
         public LibraryModel(IDeckService deckService, ILibraryService libraryService, IUserAuthenticationService userService)
         {
             this.deckService = deckService;
@@ -40,7 +41,11 @@ namespace SmaFlaCa_PL.Pages
         public IActionResult OnPostCreate()
         {
             libraryRecord.deckId = deckService.CreateDeck(deck);
-            libraryService.SaveLibraryRecord(libraryRecord);
+            int numRecordSaved=libraryService.SaveLibraryRecord(libraryRecord);
+            if (libraryRecord.deckId != 0 && numRecordSaved > 0)
+            {
+                confirmationMessage = "Deck successfully added to library!";
+            }
             return RedirectToPage("/Library", new { id = deck.deckUserId });
         }
         public async Task<IActionResult> OnPostSignOutAsync()
