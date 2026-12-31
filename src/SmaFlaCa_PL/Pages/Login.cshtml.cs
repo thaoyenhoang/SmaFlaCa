@@ -35,7 +35,7 @@ namespace SmaFlaCa_PL.Pages
 
             if (user == null)
             {
-                ModelState.AddModelError("Input.EmailOrUserName", "Wrong email/username or password.");
+                ModelState.AddModelError("Input.password", "Wrong email/username or password.");
                 return Page();
             }
             else

@@ -104,10 +104,6 @@
     </nav>
 
 
-<form method="post" asp-page-handler="SignOut">
-    <button type="submit">Sign out</button>
-</form>
-
 @if (TempData.Peek("confirmationMessage") != null)
 {
     <div class="toast-container position-fixed top-0 end-0 p-3">

@@ -19,6 +19,9 @@ namespace SmaFlaCa_Domain.Models
             this.passwordHash = passwordHash;
         }
 
-
+        public User(string userName)
+        {
+            this.userName = userName;
+        }
     }
 }

@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
+using System.Security.Cryptography.X509Certificates;
 
 
 namespace SmaFlaCa_BLL.Services
@@ -27,7 +28,7 @@ namespace SmaFlaCa_BLL.Services
         }
     
         public User ValidateUserCredentials(string identifier, string password)
-        {
+        {   
             User? user = authenticationRepository.GetUserByEmailOrUserName(identifier);
             if (user == null)
             {

@@ -17,9 +17,7 @@ html {
   min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
-}
+
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
@@ -39,7 +37,7 @@ body {
     --sidebar-accent: #007F7A;
 }
 
-.app-sidebar {
+body.has-nav .app-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
     z-index: 1030;
@@ -50,6 +48,11 @@ body {
     border-right: 1px solid var(--sidebar-border);
     background: var(--sidebar-bg);
 }
+
+body.no-nav .app-sidebar {
+    display: none;
+}
+
 
 .sidebar-brand {
     display: flex;
@@ -63,16 +66,15 @@ body {
     text-decoration: none;
 }
 
-/*.brand-mark {
-    color: #3e8f87;
-    font-size: 26px;
-    line-height: 1;
-}*/
 .brand-mark {
     display: inline-flex;
     flex: 0 0 32px;
     width: 32px;
     height: 36px;
+
+    color: #3e8f87;
+    font-size: 26px;
+    line-height: 1;
 }
 
     .brand-mark svg {
@@ -155,7 +157,7 @@ body {
     font-size: 10px;
 }
 
-body {
+body.has-nav {
     padding-left: calc(var(--sidebar-width) + 20px);
 }
 
