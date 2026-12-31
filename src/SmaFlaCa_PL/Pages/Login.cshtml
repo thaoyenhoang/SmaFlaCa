@@ -3,34 +3,77 @@
 @{
     ViewData["Title"] = "Login";
     ViewData["HideNav"] = true;
-
 }
-<form method="post">
-    <div class="form-field">
-        <label asp-for="Input.emailOrUsername">Email / User Name</label>
-        <input asp-for="Input.emailOrUsername"
-               type="text"
-               class="form-control"
-               placeholder="name@example.com or ExampleName"
-               autocomplete="username" />
-        <span asp-validation-for="Input.emailOrUsername" class="validation-message"></span>
-    </div>
 
-    <div class="form-field">
-        <label asp-for="Input.password">Password</label>
-        <input asp-for="Input.password"
-               type="password"
-               class="form-control"
-               placeholder="Enter your password"
-               autocomplete="current-password" />
-        <span asp-validation-for="Input.password" class="validation-message"></span>
-    </div>
+<main class="login-page">
+    <section class="login-content" aria-labelledby="login-title">
+        <header class="login-header">
+            <div class="login-brand">
+            <div class="login-mark" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 115" aria-hidden="true">
+                    <g transform="translate(8 8)">
+                        <rect x="10" y="10" width="72" height="88" rx="16"
+                              fill="#DDEFEA" transform="rotate(-9 46 54)" />
+                        <rect x="18" y="8" width="72" height="88" rx="16"
+                              fill="#F5FAF8" stroke="#315C55" stroke-width="5"
+                              transform="rotate(6 54 52)" />
+                        <path d="M68 34
+                        C63 27 48 27 42 33
+                        C34 41 41 48 53 52
+                        C67 56 71 64 64 72
+                        C58 79 43 79 36 72"
+                              fill="none" stroke="#73AFA2" stroke-width="8"
+                              stroke-linecap="round" />
+                    </g>
+                </svg>
+            </div>
+            <div class="brand-name">SmaFlaCa</div>
+            </div>
+            <h1 id="login-title">Welcome Back</h1>
+            <p>Log in to continue your learning journey</p>
+        </header>
 
-    <button type="submit" asp-page-handler="Login" class="btn btn-primary" id="loginButton">Log in</button>
-</form>
-<p class="signup-note">
-    Don’t have an account? <a href="/Register">Create one</a>
-</p>
+        <div class="login-card">
+            <form method="post">
+                <div class="form-field">
+                    <label asp-for="Input.emailOrUsername">Email Address</label>
+                    <input asp-for="Input.emailOrUsername"
+                           type="text"
+                           class="form-control"
+                           placeholder="name@example.com"
+                           autocomplete="username" />
+                    <span asp-validation-for="Input.emailOrUsername"
+                          class="validation-message"></span>
+                </div>
 
+                <div class="form-field">
+                    <label asp-for="Input.password">Password</label>
+                    <input asp-for="Input.password"
+                           type="password"
+                           class="form-control"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" />
+                    <span asp-validation-for="Input.password"
+                          class="validation-message"></span>
+                </div>
 
-    
+                <button type="submit"
+                        asp-page-handler="Login"
+                        class="login-button"
+                        id="loginButton">
+                    Log In
+                </button>
+            </form>
+
+            <div class="login-divider"><span>or</span></div>
+
+            <p class="signup-note">
+                Don’t have an account? <a href="/Register">Sign Up</a>
+            </p>
+        </div>
+    </section>
+</main>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/loginPageStyle.css" asp-append-version="true" />
+}

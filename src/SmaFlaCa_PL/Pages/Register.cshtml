@@ -5,48 +5,91 @@
     ViewData["HideNav"] = true;
 }
 
-<form method="post">
-    <div class="form-field">
-        <label asp-for="Input.Email">Email</label>
-        <input asp-for="Input.Email"
-               type="email"
-               class="form-control"
-               placeholder="name@example.com"
-               autocomplete="email" />
-        <span asp-validation-for="Input.Email" class="validation-message"></span>
-    </div>
+<main class="login-page">
+    <section class="login-content" aria-labelledby="register-title">
+        <header class="login-header">
+            <div class="login-brand">
+                <div class="login-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 115" aria-hidden="true">
+                        <g transform="translate(8 8)">
+                            <rect x="10" y="10" width="72" height="88" rx="16"
+                                  fill="#DDEFEA" transform="rotate(-9 46 54)" />
+                            <rect x="18" y="8" width="72" height="88" rx="16"
+                                  fill="#F5FAF8" stroke="#315C55" stroke-width="5"
+                                  transform="rotate(6 54 52)" />
+                            <path d="M68 34
+                            C63 27 48 27 42 33
+                            C34 41 41 48 53 52
+                            C67 56 71 64 64 72
+                            C58 79 43 79 36 72"
+                                  fill="none" stroke="#73AFA2" stroke-width="8"
+                                  stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="brand-name">SmaFlaCa</div>
+            </div>
+            <h1 id="register-title">Create Your Account</h1>
+            <p>Join us and start your learning journey</p>
+        </header>
 
-    <div class="form-field">
-        <label asp-for="Input.UserName">User Name</label>
-        <input asp-for="Input.UserName"
-               type="text"
-               class="form-control"
-               placeholder="e.g ChargeWise"
-               autocomplete="text" />
-        <span asp-validation-for="Input.UserName" class="validation-message"></span>
-    </div>
-    <div class="form-field">
-        <label asp-for="Input.Password">Password</label>
-        <input asp-for="Input.Password"
-               type="password"
-               class="form-control"
-               placeholder="Create a password"
-               autocomplete="new-password" />
-        <span asp-validation-for="Input.Password" class="validation-message"></span>
-    </div>
+        <div class="login-card">
+            <form method="post">
+                <div class="form-field">
+                    <label asp-for="Input.Email">Email</label>
+                    <input asp-for="Input.Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="name@example.com"
+                           autocomplete="email" />
+                    <span asp-validation-for="Input.Email"
+                          class="validation-message"></span>
+                </div>
 
-    <div class="form-field">
-        <label asp-for="Input.ConfirmPassword">Confirm password</label>
-        <input asp-for="Input.ConfirmPassword"
-               type="password"
-               class="form-control"
-               placeholder="Enter your password again"
-               autocomplete="new-password" />
-        <span asp-validation-for="Input.ConfirmPassword" class="validation-message"></span>
-    </div>
-    <button type="submit" class="login-button">Create account</button>
-</form>
+                <div class="form-field">
+                    <label asp-for="Input.UserName">User Name</label>
+                    <input asp-for="Input.UserName"
+                           type="text"
+                           class="form-control"
+                           placeholder="e.g. ChargeWise"
+                           autocomplete="username" />
+                    <span asp-validation-for="Input.UserName"
+                          class="validation-message"></span>
+                </div>
 
-<p class="signup-note">
-    Already have an account? <a href="/Login">Log in</a>
-</p>
+                <div class="form-field">
+                    <label asp-for="Input.Password">Password</label>
+                    <input asp-for="Input.Password"
+                           type="password"
+                           class="form-control"
+                           placeholder="Create a password"
+                           autocomplete="new-password" />
+                    <span asp-validation-for="Input.Password"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Input.ConfirmPassword">Confirm password</label>
+                    <input asp-for="Input.ConfirmPassword"
+                           type="password"
+                           class="form-control"
+                           placeholder="Enter your password again"
+                           autocomplete="new-password" />
+                    <span asp-validation-for="Input.ConfirmPassword"
+                          class="validation-message"></span>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Create Account
+                </button>
+            </form>
+            <div class="login-divider"><span>or</span></div>
+            <p class="signup-note">
+                Already have an account? <a href="/Login">Log In</a>
+            </p>
+        </div>
+    </section>
+</main>
+@section Styles {
+    <link rel="stylesheet" href="~/css/loginPageStyle.css" asp-append-version="true" />
+}
